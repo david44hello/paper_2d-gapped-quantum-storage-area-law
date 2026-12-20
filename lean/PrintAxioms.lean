@@ -1,0 +1,50 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import QuantumStorageAreaLaw
+
+#check QuantumStorageAreaLaw.thm_2_2_step1_compression
+#check QuantumStorageAreaLaw.thm_3_3_variable_padding
+#check QuantumStorageAreaLaw.cor_3_4_symm_diff_and_contour
+#check QuantumStorageAreaLaw.lem_4_2_exact_pin
+#check QuantumStorageAreaLaw.lem_4_3_padding
+#check QuantumStorageAreaLaw.lem_4_4_checkerboard_separation
+#check QuantumStorageAreaLaw.thm_1_1_exact_storage
+#check QuantumStorageAreaLaw.thm_1_1_const_degeneracy
+#check QuantumStorageAreaLaw.thm_1_1_hamming_tradeoff
+#check QuantumStorageAreaLaw.thm_1_1_sharpness
+#check QuantumStorageAreaLaw.lem_4_8_approx_pin
+#check QuantumStorageAreaLaw.lem_4_9_approx_spectral
+#check QuantumStorageAreaLaw.lem_4_10_cmi_transfer
+#check QuantumStorageAreaLaw.rem_4_11_pure_state_fidelity
+#check QuantumStorageAreaLaw.thm_1_2_approx_storage
+#check QuantumStorageAreaLaw.lem_5_3_packing
+#check QuantumStorageAreaLaw.lem_5_4_near_diag
+#check QuantumStorageAreaLaw.lem_5_5_pins_all
+#check QuantumStorageAreaLaw.lem_5_6_pinned_spectrum
+#check QuantumStorageAreaLaw.lem_5_8_frame
+#check QuantumStorageAreaLaw.lem_5_10_isoperimetry
+#check QuantumStorageAreaLaw.thm_1_3_all_states_area
+
+#print axioms QuantumStorageAreaLaw.thm_2_2_step1_compression
+#print axioms QuantumStorageAreaLaw.thm_3_3_variable_padding
+#print axioms QuantumStorageAreaLaw.cor_3_4_symm_diff_and_contour
+#print axioms QuantumStorageAreaLaw.lem_4_2_exact_pin
+#print axioms QuantumStorageAreaLaw.lem_4_3_padding
+#print axioms QuantumStorageAreaLaw.lem_4_4_checkerboard_separation
+#print axioms QuantumStorageAreaLaw.thm_1_1_exact_storage
+#print axioms QuantumStorageAreaLaw.thm_1_1_const_degeneracy
+#print axioms QuantumStorageAreaLaw.thm_1_1_hamming_tradeoff
+#print axioms QuantumStorageAreaLaw.thm_1_1_sharpness
+#print axioms QuantumStorageAreaLaw.lem_4_8_approx_pin
+#print axioms QuantumStorageAreaLaw.lem_4_9_approx_spectral
+#print axioms QuantumStorageAreaLaw.lem_4_10_cmi_transfer
+#print axioms QuantumStorageAreaLaw.rem_4_11_pure_state_fidelity
+#print axioms QuantumStorageAreaLaw.thm_1_2_approx_storage
+#print axioms QuantumStorageAreaLaw.lem_5_3_packing
+#print axioms QuantumStorageAreaLaw.lem_5_4_near_diag
+#print axioms QuantumStorageAreaLaw.lem_5_5_pins_all
+#print axioms QuantumStorageAreaLaw.lem_5_6_pinned_spectrum
+#print axioms QuantumStorageAreaLaw.lem_5_8_frame
+#print axioms QuantumStorageAreaLaw.lem_5_10_isoperimetry
+#print axioms QuantumStorageAreaLaw.thm_1_3_all_states_area

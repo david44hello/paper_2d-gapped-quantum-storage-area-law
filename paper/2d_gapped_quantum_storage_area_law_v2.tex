@@ -6,6 +6,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{microtype}
 \usepackage{xurl}
+\usepackage{enumitem}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \hypersetup{
@@ -35,15 +36,20 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25342342}{First version: December 17, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We consider finite-range, bounded-strength quantum spin Hamiltonians on an $L\times L$ square grid or torus with a spectral gap $\Delta>0$ above the ground space (or above an isolated lowest energy band), without assuming commuting terms, frustration-freeness or local gaps. First, if the $D$-dimensional ground space is exactly erasure-correctable on every $R\times R$ square, then $\log D\le C(L/R)^2$, with $C$ independent of $D$, $L$ and $R$; for $R\le L/10$ this geometric bound is attained up to a constant factor by planar surface-code patches. Thus ground spaces that are correctable on macroscopic squares ($R\ge cL$) have degeneracy bounded independently of the system size, and a ground space of code distance $d$ satisfies $(\log D)\,d\le C'L^2$. Second, the bound extends to an isolated lowest band of fixed width when each square admits only an approximate decoder with entanglement fidelity at least $1-\varepsilon$, with $\varepsilon$ below a fixed threshold: then $\log D\le C(L/R)^2\,[1+\sqrt{\varepsilon}\,\min\{R^2,\log D\}]$, so a fixed small infidelity still gives bounded degeneracy on macroscopic squares. Third, if the ground space, or a sufficiently narrow lowest band, has dimension at most $g$, then every pure state $\psi$ in it obeys the area law $S_\psi(A)\le C\,|\partial A|$ for every set of sites $A$, with $C$ depending only on the local parameters, $\Delta$ and $g$. This extends the recent two-dimensional area law for unique gapped ground states to degenerate ground spaces. The proofs combine local collar estimates that are uniform in the dimension of an exterior bath with an angular decoupling bound that holds down to a constant radius.
+We consider finite-range, bounded-strength quantum spin Hamiltonians on an $L\times L$ square grid or torus with a spectral gap $\Delta>0$ above the ground space (or above an isolated lowest energy band), without assuming commuting terms, frustration-freeness or local gaps. First, if the $D$-dimensional ground space is exactly erasure-correctable on every $R\times R$ square, then $\log D\le C(L/R)^2$, with $C$ independent of $D$, $L$ and $R$; for $R\le L/10$ this geometric bound is attained up to a constant factor by planar surface-code patches. Thus ground spaces that are correctable on macroscopic squares ($R\ge cL$) have degeneracy bounded independently of the system size, and a ground space of code distance $d$ satisfies $(\log D)\,d\le C'L^2$. Second, the bound extends to an isolated lowest band of fixed width when each square admits only an approximate decoder with entanglement fidelity at least $1-\varepsilon$, with $\varepsilon$ below a fixed threshold: then $\log D\le C(L/R)^2\,[1+\sqrt{\varepsilon}\,\min\{R^2,\log D\}]$, so a fixed small infidelity still gives bounded degeneracy on macroscopic squares. Third, if the ground space, or a sufficiently narrow lowest band, has dimension at most $g$, then every pure state $\psi$ in it obeys the area law $S_\psi(A)\le C\,|\partial A|$ for every set of sites $A$, with $C$ depending only on the local parameters, $\Delta$ and $g$. This extends the recent two-dimensional area law for unique gapped ground states to degenerate ground spaces. The proofs combine local collar estimates that are uniform in the dimension of an exterior bath with an angular decoupling bound that holds down to a constant radius. To the extent permitted by Mathlib, these results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
-
-\tableofcontents
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=1pt,parsep=0pt]
+\item 2026-12-17, 20:57 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25342342}{doi:10.5281/zenodo.25342342} (latest version at \href{https://doi.org/10.5281/zenodo.25342341}{doi:10.5281/zenodo.25342341}); GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/v1} --- Hexagon: \url{https://hexagonmath.org/2612.03656v1}
+\item 2026-12-20, 11:48 UTC --- v2 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25448978}{doi:10.5281/zenodo.25448978} (adds Lean 4 formalization; mathematics unchanged since v1); GitHub (tag \texttt{v2} \& Lean): \url{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/v2}
+\end{itemize}}
+\footnotetext[2]{To the extent permitted by Mathlib, these results are verified in Lean 4 (zero custom axioms; checked with lake comparator using nanoda 0.4.32; Lean source: \url{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/v2/lean}). Details: The geometric sharpness construction in Theorem~1.1(3) is proved unconditionally. The storage upper bounds in Theorems~1.1 and~1.2 use entropy laws and angular separation, with conditional entropy continuity also used for approximate decoding. The area law in Theorem~1.3 uses entropy laws, cross-commutation, transport, and the local area estimate.}
+\footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -1470,7 +1476,7 @@ Lemma~\ref{lem:local-scanner} therefore yields $I_{\omega_{\mathrm{comp}}}(T : (
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{99}
 

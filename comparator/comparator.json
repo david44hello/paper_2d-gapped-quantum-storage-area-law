@@ -1,0 +1,35 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "QuantumStorageAreaLaw",
+  "definition_names": [],
+  "theorem_names": [
+    "QuantumStorageAreaLaw.thm_2_2_step1_compression",
+    "QuantumStorageAreaLaw.thm_3_3_variable_padding",
+    "QuantumStorageAreaLaw.cor_3_4_symm_diff_and_contour",
+    "QuantumStorageAreaLaw.lem_4_2_exact_pin",
+    "QuantumStorageAreaLaw.lem_4_3_padding",
+    "QuantumStorageAreaLaw.lem_4_4_checkerboard_separation",
+    "QuantumStorageAreaLaw.thm_1_1_exact_storage",
+    "QuantumStorageAreaLaw.thm_1_1_const_degeneracy",
+    "QuantumStorageAreaLaw.thm_1_1_hamming_tradeoff",
+    "QuantumStorageAreaLaw.thm_1_1_sharpness",
+    "QuantumStorageAreaLaw.lem_4_8_approx_pin",
+    "QuantumStorageAreaLaw.lem_4_9_approx_spectral",
+    "QuantumStorageAreaLaw.lem_4_10_cmi_transfer",
+    "QuantumStorageAreaLaw.rem_4_11_pure_state_fidelity",
+    "QuantumStorageAreaLaw.thm_1_2_approx_storage",
+    "QuantumStorageAreaLaw.lem_5_3_packing",
+    "QuantumStorageAreaLaw.lem_5_4_near_diag",
+    "QuantumStorageAreaLaw.lem_5_5_pins_all",
+    "QuantumStorageAreaLaw.lem_5_6_pinned_spectrum",
+    "QuantumStorageAreaLaw.lem_5_8_frame",
+    "QuantumStorageAreaLaw.lem_5_10_isoperimetry",
+    "QuantumStorageAreaLaw.thm_1_3_all_states_area"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
