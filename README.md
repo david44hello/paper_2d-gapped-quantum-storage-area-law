@@ -24,3 +24,15 @@ We consider finite-range, bounded-strength quantum spin Hamiltonians on an `L ×
 
 - `paper/2d_gapped_quantum_storage_area_law_v2.pdf` and `paper/2d_gapped_quantum_storage_area_law_v2.tex`: All rights reserved.
 - `lean/` and `comparator/`: Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see [LICENSE](LICENSE).
+
+<!-- TIMESTAMP_PROOFS_START -->
+## Cryptographic Timestamp Proofs
+
+Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
+
+- **`v2`** — [`timestamps/v2/TIMESTAMP_PROOF.md`](timestamps/v2/TIMESTAMP_PROOF.md) | RFC 3161 (DigiCert): `2026-12-20 11:49:31 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-20 11:49 UTC`)
+
+The tag-time `SHA256SUMS` manifest certified by each proof is preserved verbatim at its release tag.
+
+*Verify independently:* drag any `.ots` file together with its certified file onto [opentimestamps.org](https://opentimestamps.org), or verify any `.tsr` file with `openssl ts -verify`.
+<!-- TIMESTAMP_PROOFS_END -->
