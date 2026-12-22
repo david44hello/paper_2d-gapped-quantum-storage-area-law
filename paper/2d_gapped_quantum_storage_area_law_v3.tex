@@ -1,0 +1,1625 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,array,booktabs,graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.80}
+
+\hypersetup{
+  pdftitle={2D Energy Gaps Cap Hidden Quantum Memory and Extend the Entanglement Area Law},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\title[2D energy gaps, hidden memory, and the area law]{2D Energy Gaps Cap Hidden Quantum Memory and Extend the Entanglement Area Law}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81P40, 81P73; Secondary 82B10, 82B20}
+\keywords{entanglement area law, gapped Hamiltonians, topological order, ground-state degeneracy, quantum error-correcting codes, two-dimensional quantum spin systems}
+
+\begin{document}
+
+\vspace*{-0.25in}
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25342342}{December 17, 2026, 20:57 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/LIAVY.KBZBV}{mathpreprints.org/LIAVY.KBZBV}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We study finite-range, bounded-strength quantum spin Hamiltonians on an $L\times L$ square grid or torus with spectral gap $\Delta>0$ above the ground space, or above an isolated lowest band, without commuting terms, frustration-freeness, or local gaps. When every $R\times R$ square is exactly erasure-correctable in a $D$-dimensional ground space, we prove $\log D\le C(L/R)^2$ for a constant $C$ depending only on the local parameters and $\Delta$, matched up to constants by planar surface-code patches for $R\le L/10$. Macroscopic squares ($R\ge cL$, fixed $c>0$) thus force bounded topological degeneracy, and code distance $d\ge 1$ implies $(\log D)\,d\le C'L^2$ for a similar constant~$C'$. The bound extends to arbitrary fixed band width under approximate exterior decoders of fidelity at least $1-\varepsilon$, where small constant infidelity still caps degeneracy for $R\ge cL$. Every pure state in any bounded-dimensional ground space or narrow lowest band obeys the entanglement area law: every region's entropy grows at most linearly with its boundary.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{Public chronology (master record \& proofs at \href{https://mathpreprints.org/LIAVY.KBZBV}{mathpreprints.org/LIAVY.KBZBV}; all public timestamps in UTC $\cdot$ \href{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{December 17, 2026, 20:57 UTC --- v1 (Zenodo / DataCite DOI, GitHub, Hexagon, MathPreprints):} Registered \href{https://doi.org/10.5281/zenodo.25342342}{doi:10.5281/zenodo.25342342} (latest version at \href{https://doi.org/10.5281/zenodo.25342341}{doi:10.5281/zenodo.25342341}) $\cdot$ GitHub (tag \texttt{v1}): \url{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/v1} $\cdot$ \href{https://mathpreprints.org/LIAVY.KBZBV/mv1/}{MathPreprints proof} $\cdot$ Hexagon: \url{https://hexagonmath.org/2612.03656v1}
+\item \textbf{December 20, 2026, 11:48 UTC --- v2 (Zenodo / DataCite DOI \& GitHub):} Registered \href{https://doi.org/10.5281/zenodo.25448978}{doi:10.5281/zenodo.25448978} (Lean~4 files added, mathematics unchanged; see Footnote~2 for scope) $\cdot$ GitHub (tag \texttt{v2}): \url{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/v2}
+\item \textbf{December 22, 2026, 10:42 UTC --- v3 (Zenodo / DataCite DOI, GitHub, Hexagon):} Registered \href{https://doi.org/10.5281/zenodo.25522791}{doi:10.5281/zenodo.25522791} (editorial revision adding figures, discussion conjectures, and a clarified Lean~4 scope note) $\cdot$ GitHub (tag \texttt{v3}): \url{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/v3} $\cdot$ Hexagon: \url{https://hexagonmath.org/2612.03656}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 14 of 22 checked statements (Theorem~1.1(3) / sharpness part of Proposition~4.12, Theorem~2.2 Step~1, Theorem~3.3 variable-padding closure, Lemmas~4.2--4.4, 4.8--4.9, Remark~4.11 / Theorem~1.2(3), and Lemmas~5.3--5.6 and~5.10) are proved unconditionally, and 8 (Theorem~1.1 upper bound and parts~(1)--(2), Theorem~1.2 upper bound and parts~(1)--(2), Theorem~1.3, Corollary~3.4 symmetric-difference and dual-parity parts, Lemma~4.10, and Lemma~5.8) are proved from explicit named hypotheses (standard von Neumann entropy laws, Winter's conditional-entropy continuity bound, angular decoupling from Theorem~3.3, and the Section~5 analytic inputs of Lemmas~5.2 and~5.7 and Corollary~3.4) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Theorems~2.1 and~2.2 (Steps~2--3) with Lemma~A.1, Theorem~3.1, Proposition~3.2, the full entropic Theorem~3.3, the full Corollary~3.4, and Lemmas~5.2 and~5.7 are not formalized in Lean.}
+
+\section{Introduction}\label{sec:intro}
+
+How much protected quantum information can a gapped two-dimensional spin system hide in its ground-state manifold, and does every state in a degenerate gapped ground space obey an entanglement area law? Both questions lie at the center of topological phases of matter and quantum Hamiltonian complexity~\cite{BPT10,ECP10,Haa21}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig1_storage_phase_diagram.pdf}
+\caption{Geometric quantum storage capacity $\log D$ versus inverse correctable square scale $L/R$ for finite-range, bounded-strength gapped two-dimensional Hamiltonians on an $L\times L$ lattice with on-site dimension~$q$ and single $R\times R$ square correctability. \textbf{(a)}~Previously, for general non-commuting gapped Hamiltonians under single-square correctability, the region below the Hilbert-space volume ceiling ($\log D \le L^2 \log q$) remained open across all scales, above planar surface-code patch constructions ($\log D \ge c_0 (L/R)^2$ for $R \le L/10$); earlier upper bounds required commuting projectors~\cite{BPT10}, bounded-range recovery~\cite{FHKK17}, or correctability of disjoint unions of disks~\cite{Haa21}. \textbf{(b)}~Theorems~\ref{thm:exact-storage} and~\ref{thm:approx-storage} rule out $\log D > C(L/R)^2$ across all scales (extending to arbitrary fixed band width $W$ and infidelity $\varepsilon \le c_1 R^{-4}$), pin the optimal scaling to $\Theta((L/R)^2)$ against the surface-code lower bound for $R \le L/10$ (Proposition~\ref{prop:sharpness}), and cap topological degeneracy at $D \le \exp(C/c^2) = O(1)$ for macroscopic squares $R \ge cL$ even at a fixed constant infidelity $\varepsilon \le \varepsilon_0$.}
+\label{fig:storage-phase}
+\end{figure}
+
+For commuting local projector codes on two-dimensional lattices, Bravyi, Poulin, and Terhal~\cite{BPT10} proved the trade-off $k d^2 = O(L^2)$ between the number of encoded qubits $k = \log_2 D$, the code distance~$d$, and the lattice size~$L^2$. Beyond commuting projectors, earlier bounds needed extra code structure: Flammia, Haah, Kastoryano, and Kim~\cite{FHKK17} assumed bounded-range recovery channels or flexible logical string operators, and Haah~\cite{Haa21} bounded homogeneous topological degeneracy under erasure-correctability on arbitrary disjoint unions of separated disks. For entanglement, Hastings~\cite{Has07} proved the one-dimensional area law (see~\cite{ECP10}). In two dimensions, a gap-only area law was proved in~\cite{AL26} for \emph{unique} ground states, while earlier degenerate-space bounds assumed frustration-freeness and local spectral gaps~\cite{AAG22,AFJ26}.
+
+We answer both questions for general finite-range, bounded-strength two-dimensional spin Hamiltonians on open grids and periodic tori. Throughout, we assume only a global spectral gap $\Delta > 0$. For storage and degeneracy we add single-square correctability, and for the area law we ask only for bounded ground-band dimension, without topological quantum order~\cite{BHM10}. In Figure~\ref{fig:storage-phase} we plot how the open region collapses to the sharp $\Theta((L/R)^2)$ law for $R \le L/10$, and in Table~\ref{tab:comparison} we compare Theorems~\ref{thm:exact-storage}--\ref{thm:all-states-area} with prior work.
+
+Our main theorems give the exact storage bound $\log D \le C(L/R)^2$ (Theorem~\ref{thm:exact-storage}), its extension to approximate decoders and arbitrary fixed band width (Theorem~\ref{thm:approx-storage}), and the all-states area law for any bounded-dimensional gapped band (Theorem~\ref{thm:all-states-area}). Underneath all three, we build two tools in Sections~\ref{sec:local-al} and~\ref{sec:swap-angular}: local-bath collar bounds uniform in exterior dimension, and an angular decoupling theorem whose corner radius drops to $s_* = O(1)$ independently of~$L$ and~$R$.
+
+\subsection{Setting and statements of the main theorems}\label{subsec:statements}
+
+\begin{table}[t]
+\centering
+\caption{Comparison of two-dimensional quantum storage bounds and entanglement area laws on an $L\times L$ lattice with local dimension~$q$. Here $D$ or $m$ denotes the ground-space or lowest-band dimension (bounded by~$g$ in Theorem~\ref{thm:all-states-area}), $W$ and $w$ denote band widths (with threshold $w_0$ in Theorem~\ref{thm:all-states-area}), $R$ is the correctable square side, and $1-\varepsilon$ is the exterior decoding fidelity. Theorems~\ref{thm:exact-storage}--\ref{thm:all-states-area} assume only finite range, bounded interaction strength, and a global spectral gap $\Delta > 0$.}
+\label{tab:comparison}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{5.85cm} @{}}
+\toprule
+Result & Hamiltonian & Code / band & Conclusion \\
+\midrule
+Bravyi--Poulin--Terhal~\cite{BPT10} & Commuting local projectors & Code distance $d$ & $(\log_2 D)\,d^2 \le C L^2$ \\
+Flammia et al.~\cite{FHKK17} & General local & Bounded-range recovery & Volume storage bound \\
+Haah~\cite{Haa21} & None (code-only) & Disjoint unions of disks & $D = O(1)$ (homogeneous) \\
+Anshu--Arad--Gosset~\cite{AAG22} & Frustration-free, local gap & Degenerate ground space & Near-linear 2D area law \\
+Arad--Firanko--Jain~\cite{AFJ26} & Frustration-free, local gap & Maximally mixed ground state & 2D area law (mixed) \\
+OpenAI~\cite{AL26} & Global gap $\Delta > 0$ & Unique ground state ($m=1$) & $S_\psi(A) \le C|\partial A|$ \\
+\midrule
+\textbf{Theorem~\ref{thm:exact-storage}} & Global gap $\Delta > 0$ & Exact single $R\times R$ squares & $\log D \le C(L/R)^2$ (sharp) \\
+\textbf{Theorem~\ref{thm:approx-storage}} & Global gap $\Delta > 0$, width $W$ & Approx.\ $R$-square decoder ($1-\varepsilon$) & \mbox{$\log D \le C(L/R)^2[1+\sqrt{\varepsilon}\min\{R^2,\log D\}]$} \\
+\textbf{Theorem~\ref{thm:all-states-area}} & Global gap $\Delta > 0$, $w\le w_0$ & Band dimension $m \le g$ & $S_\psi(A) \le C|\partial A|$ for all $\psi$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We work on either the open $L \times L$ square grid $\Lambda = \{0,\dots,L-1\}^2$ or the periodic $L \times L$ torus $\Lambda = (\mathbb{Z}/L\mathbb{Z})^2$. On $\Lambda$, we use the nearest-neighbor graph metric $d_\Lambda$ and the sup-norm metric $\operatorname{dist}_\infty$, unwrapped on the torus at distances below $L/2$. At each site $x \in \Lambda$ we put a copy of $\mathbb{C}^q$ ($q \ge 2$), so we work in $\mathcal{H}_\Lambda = \bigotimes_{x \in \Lambda}\mathbb{C}^q$. We call a Hamiltonian admissible when it has the form
+\begin{equation}\label{eq:intro-ham}
+H = \sum_{i \in I} h_i, \qquad h_i = h_i^*, \qquad \operatorname{supp}(h_i) \subseteq X_i, \qquad \|h_i\| \le J, \qquad \operatorname{diam}_{d_\Lambda}(X_i) \le \rho,
+\end{equation}
+where $I$ indexes the distinct nonempty subsets $X_i \subseteq \Lambda$ of graph diameter at most a fixed integer $\rho \ge 1$ and $J > 0$ is fixed. If we shift $H$ by a scalar multiple of the identity, none of the assumptions or conclusions change, so whenever we set the lowest eigenvalue to~$0$ we keep that scalar apart from~$J$. For $A \subseteq \Lambda$, we write $\partial_\Lambda A := \{\{x,y\} \in E(\Lambda) : x \in A,\, y \in \Lambda \setminus A\}$ for the edge boundary. For a density operator $\rho_A$, we put $S(A)_\rho := -\operatorname{Tr}(\rho_A \log \rho_A)$ (with natural logs and $0\log 0 = 0$). We define $I(A:B)_\rho := S(A)_\rho + S(B)_\rho - S(AB)_\rho$ and $I(A:B\mid C)_\rho := S(AC)_\rho + S(BC)_\rho - S(C)_\rho - S(ABC)_\rho$. On a pure state $\psi$, we write $S_\psi(A)$, $I_\psi(A:B)$, and $I_\psi(A:B\mid C)$.
+
+We say that a subspace $\mathcal{C} \subseteq \mathcal{H}_\Lambda$ with orthogonal projection $P$ is \emph{exact erasure-correctable on a subset $S \subseteq \Lambda$}, or equivalently \emph{locally indistinguishable on~$S$}, if every operator $O$ supported on~$S$ satisfies $P O P = \omega(O) P$ for some scalar $\omega(O) \in \mathbb{C}$. By Knill--Laflamme duality and Uhlmann's theorem~\cite{Uhl76}, this condition holds if and only if there is a CPTP recovery channel $\mathcal{R}: \mathcal{B}(\mathcal{H}_{\Lambda\setminus S}) \to \mathcal{B}(\mathcal{C})$ such that $\mathcal{R}(\operatorname{Tr}_S \sigma) = \sigma$ for every state $\sigma$ supported on~$\mathcal{C}$.
+
+More generally, we take $\mathcal{C} = \operatorname{Im} P$ of dimension $D \ge 1$, pick an isometry $V: \mathbb{C}^D \to \mathcal{H}_\Lambda$ with range~$\mathcal{C}$ and a purifying reference system $F \cong \mathbb{C}^D$, and form $|\Phi\rangle = D^{-1/2}\sum_{\alpha=1}^D |\alpha\rangle \otimes |\alpha\rangle_F$ and $|\Psi\rangle := (V \otimes I_F)|\Phi\rangle \in \mathcal{H}_\Lambda \otimes \mathcal{H}_F$. For a subset $S \subseteq \Lambda$ and $\varepsilon \in [0,1]$, we say that $\mathcal{C}$ admits an \emph{exterior decoder on~$S$ with entanglement fidelity at least $1-\varepsilon$} if there is a CPTP map $\mathcal{D}: \mathcal{B}(\mathcal{H}_{\Lambda\setminus S}) \to \mathcal{B}(\mathbb{C}^D)$ such that the composite logical channel $\mathcal{N}(\sigma) := \mathcal{D}(\operatorname{Tr}_S(V \sigma V^*))$ satisfies
+\begin{equation}\label{eq:ent-fid-def}
+F_e(\mathcal{N}) := \langle \Phi,\, (\mathcal{N} \otimes \operatorname{id}_F)(|\Phi\rangle\langle\Phi|)\, \Phi\rangle \ge 1 - \varepsilon.
+\end{equation}
+Exact erasure-correctability corresponds to $\varepsilon = 0$.
+
+\begin{theorem}[Sharp geometric quantum storage bound and $O(1)$ topological degeneracy]\label{thm:exact-storage}\label{thm:main-exact}
+Fix integers $q \ge 2$, $\rho \ge 1$, and real numbers $J > 0$, $\Delta > 0$. There exists a constant $C = C(q,\rho,J,\Delta) < \infty$ with the following property. Let $\Lambda$ be the $L\times L$ open square or periodic torus, let $H$ be an admissible Hamiltonian~\eqref{eq:intro-ham} on $\Lambda$ with lowest eigenvalue $E_0$ of multiplicity $D \ge 1$ and spectral gap at least~$\Delta$ above $E_0$ (that is, $H - E_0 I \ge \Delta(I - P)$ where $P$ projects onto the $D$-dimensional ground space $\mathcal{C}$). Suppose that for some integer $1 \le R \le L$, $\mathcal{C}$ is exact erasure-correctable on every $R \times R$ square in~$\Lambda$ (intersected with~$\Lambda$ on open grids). Then
+\begin{equation}\label{eq:exact-storage-bound}
+\log D \le C \Bigl(\frac{L}{R}\Bigr)^2.
+\end{equation}
+Moreover:
+\begin{enumerate}
+\item \emph{Constant topological degeneracy:} if $R \ge c L$ for a fixed $c \in (0,1]$, then $D \le \exp(C/c^2)$ independently of~$L$.
+\item \emph{Hamming-distance trade-off:} there exists a constant $C' = C'(q,\rho,J,\Delta) < \infty$ such that for any integer $d \ge 1$, if every operator supported on fewer than~$d$ sites acts as a scalar on~$\mathcal{C}$ (quantum code distance at least~$d$, without assuming separate $R\times R$ correctability), then $\log D \le C' L^2 / d$.
+\item \emph{Sharpness:} for every $q \ge 2$ and all integers $1 \le R \le L/10$, there exists a range-two commuting-projector Hamiltonian ($\rho = 2$, $J = 1$, $\Delta = 1$) on the $L\times L$ square or torus with exact erasure-correctability on every $R\times R$ square satisfying $\log D \ge c_0 (L/R)^2$, where $c_0 = (\log 2)/100$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Approximate decoding and arbitrary fixed band width]\label{thm:approx-storage}\label{thm:main-approx}
+Fix $q \ge 2$, $\rho \ge 1$, $J > 0$, $\Delta > 0$, and an arbitrary fixed band-width bound $W \ge 0$. There exist constants $C = C(q,\rho,J,\Delta,W) < \infty$ and $\varepsilon_* = \varepsilon_*(q,\rho,J,\Delta,W) > 0$ with the following property. Let $H$ be an admissible Hamiltonian~\eqref{eq:intro-ham} on the $L\times L$ open square or torus whose lowest $D \ge 1$ eigenvalues lie in $[E_0, E_0 + w]$ with $w \le W$, while all remaining eigenvalues are at least $E_0 + w + \Delta$. Let $\mathcal{C} = \operatorname{Im} P$ be the $D$-dimensional lowest-band subspace. Suppose that for some integer $1 \le R \le L$ and $\varepsilon \in [0,\varepsilon_*]$, every $R\times R$ square in~$\Lambda$ admits an exterior decoder with entanglement fidelity at least $1-\varepsilon$ in~\eqref{eq:ent-fid-def}. Then
+\begin{equation}\label{eq:approx-storage-bound}
+\log D \le C \Bigl(\frac{L}{R}\Bigr)^2 \Bigl[1 + \sqrt{\varepsilon}\,\min\bigl\{R^2,\, \log D\bigr\}\Bigr].
+\end{equation}
+Consequently:
+\begin{enumerate}
+\item If $\varepsilon \le c_1 R^{-4}$ or $\sqrt{\varepsilon}\,(L/R)^2 \le c_1$ for a sufficiently small constant $c_1(q,\rho,J,\Delta,W) > 0$, then $\log D \le 2C (L/R)^2$.
+\item For macroscopic squares $R \ge c L$, a fixed constant infidelity $\varepsilon \le \varepsilon_0(q,\rho,J,\Delta,W,c) > 0$ implies $D \le \exp(2C/c^2)$ independently of~$L$.
+\item The same conclusions hold if each $R\times R$ square admits a single exterior CPTP decoder achieving pure-state overlap fidelity $\langle \psi, \mathcal{N}(|\psi\rangle\langle\psi|)\psi\rangle \ge 1 - \eta$ uniformly for all unit vectors $\psi \in \mathbb{C}^D$, with $\varepsilon = 2\eta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Entanglement area law for all states in a bounded-dimensional gapped band]\label{thm:all-states-area}\label{thm:main-allstates}
+Fix $q \ge 2$, $\rho \ge 1$, $J > 0$, $\Delta > 0$, and an integer $g \ge 1$. There exist constants $C = C(q,\rho,J,\Delta,g) < \infty$ and $w_0 = w_0(q,\rho,J,\Delta,g) > 0$ with the following property. Let $H$ be an admissible Hamiltonian~\eqref{eq:intro-ham} on the $L\times L$ open square or periodic torus whose lowest $m \le g$ eigenvalues lie in $[E_0, E_0 + w]$ with $0 \le w \le w_0$, while all remaining eigenvalues are at least $E_0 + w + \Delta$. Then for \emph{every} unit vector $\psi$ in the $m$-dimensional lowest-band subspace $\operatorname{Im} P$ and every subset $A \subseteq \Lambda$,
+\begin{equation}\label{eq:all-states-area}
+S_\psi(A) \le C\,|\partial_\Lambda A|.
+\end{equation}
+In particular,~\eqref{eq:all-states-area} holds for every pure ground state of every finite-range two-dimensional Hamiltonian with gap $\Delta > 0$ above an exact ground space of dimension at most~$g$, without any local-indistinguishability, frustration-freeness, commutativity, or local-gap hypothesis.
+\end{theorem}
+
+\subsection{Conceptual overview of the proofs and organization}\label{subsec:overview}
+
+In Theorems~\ref{thm:exact-storage}--\ref{thm:approx-storage} and Theorem~\ref{thm:all-states-area}, we reduce a degenerate or split-band problem to local unique-ground-state estimates inside planar charts that are coupled to an arbitrary exterior bath and to a nonlocal exterior pinning operator supported outside each chart.
+
+\emph{Storage and degeneracy bounds (Sections~\ref{sec:local-al}--\ref{sec:storage-proofs}).}
+We let $|\Psi\rangle \in \mathcal{H}_\Lambda \otimes \mathcal{H}_F$ purify the maximally mixed state on $\operatorname{Im} P$ with reference $F \cong \mathbb{C}^D$, so we have $S_\Psi(F) = \log D$. We split $\Lambda$ into a checkerboard of black cells $\mathsf{A}$ and white cells $\mathsf{B}$ of side $\ell \asymp R$. Around each cell corner we remove only a square of \emph{constant} radius $s_* = O(1)$, forming the corner set~$T$ (Figure~\ref{fig:checkerboard}). Since $\Psi$ is pure across $\mathsf{A} \sqcup (\mathsf{B}T) \sqcup F$, we get
+\[
+I_\Psi(\mathsf{A}:F) + I_\Psi(\mathsf{B}T:F) = 2\log D.
+\]
+For each cell $\bar{X}$, we place a concentric planar chart $N_X$ of radius $C_{\mathrm{patch}}\ell \le R/8$ inside one correctable $R\times R$ square. In the exact case, we build an operator $E_X$ supported on $(\Lambda\setminus N_X)\cup F$ that pins $|\Psi\rangle$ as the unique gapped ground state of a Hamiltonian $G_X$ that agrees with $H$ inside $N_X$. When decoding is only approximate, we use the exterior decoder to build $G_X$ whose unique gapped ground state $u_X$ lies within trace distance $O(\sqrt{\varepsilon})$ of $|\Psi\rangle$. We then pass conditional mutual information back to $\Psi$ by Alicki--Fannes--Winter continuity. If the lowest band has fixed width~$W$, we subtract $I \otimes h^T$ on $F$; because $(h \otimes I)|\Phi\rangle = (I \otimes h^T)|\Phi\rangle$, we cancel the intra-band energy identically while we leave $N_X$ untouched.
+
+We bound $I_\Psi(\mathsf{A}:F)$ by $O((L/R)^2)$ through the chain rule over the $O((L/R)^2)$ black cells, so we need each cell $X = \bar{X}\setminus T$ to share only $O(1)$ information with $F$ and all earlier black cells. Diagonal neighbors of the same color approach each other to distance $s_*$ near the corners. Had we taken a logarithmic corner radius $s_* = O(\log L)$ as in~\cite[Proposition~3.4]{PE26}, we would lose $|T|\log q = \Theta((L/R)^2 (\log L)^2)$, breaking both the $(L/R)^2$ law and the $D = O(1)$ cap for $R \ge cL$. In Section~\ref{sec:swap-angular} we avoid that loss with the buffer width $f_s(x) = \sqrt{s\max\{s, d(x)\}}$. Since $f_s$ stays $O(s)$ near the corners yet widens along the sides, the Lieb--Robinson swap error sums to $O(e^{-cs})$ independently of~$L$, and we reach $s_* = O(1)$.
+
+\emph{All-states area law (Section~\ref{sec:area-law}).}
+Without local indistinguishability, a box $B^+$ need not admit an exterior pin, so in Section~\ref{sec:area-law} we proceed in four stages. First, we show in Lemma~\ref{lem:cross} that Gevrey-filtered compressions $POP$ of operators on well-separated regions almost commute, and a volume-packing bound in $M_m(\mathbb{C})$ (Lemma~\ref{lem:packing}) then limits the number of $\delta_1$-bad boxes at every dyadic scale to $N_1 = O_g(1)$. Second, on every good ($\delta_1$-commuting) box $B^+$, we use finite-dimensional compactness and Uhlmann's theorem (Lemmas~\ref{lem:near-diag}--\ref{lem:pins-all}) to find a near-diagonal basis $(v_i)$ of $\operatorname{Im} P$ whose exterior marginals are nearly orthogonal, and we build exterior pins $E_i$ for each~$v_i$. Third, each pinned ground state $u_i$ of $H - tE_i$ satisfies the local-patch area law inside $B$ by Corollary~\ref{cor:local-area}, and we pull $u_i$ back to $w_i \in \operatorname{Im} P$ by quasi-adiabatic parallel transport~\cite{BMNS12} with exponentially small local entropy change so that $(w_i)$ forms an operator frame for entropy concavity across all unit vectors $v \in \operatorname{Im} P$ (Lemmas~\ref{lem:transport}--\ref{lem:frame}). Fourth, dyadic refinement of the $O_g(1)$ bad boxes at each scale (Figure~\ref{fig:dyadic-refinement}) adds only $O(|\partial_\Lambda A|)$ internal edges in total, so we arrive at $S_v(A) \le C|\partial_\Lambda A|$.
+
+\emph{Organization.}
+In Section~\ref{sec:local-al}, we state the local-bath collar estimates (Theorems~\ref{thm:local-collar-exact} and~\ref{thm:local-collar-bath}), which we verify from~\cite[Sections~3--9]{AL26} in Appendix~\ref{app:collar}. In Section~\ref{sec:swap-angular}, we state the nonuniform swap estimate (Theorem~\ref{thm:local-swap-reset}), cell conditioning (Proposition~\ref{prop:cell}), and the contour local area law (Corollary~\ref{cor:local-area}), whose proofs we place in Appendix~\ref{app:tiling}, and we prove Theorem~\ref{thm:angular-decoupling} directly. We prove Theorems~\ref{thm:exact-storage}--\ref{thm:all-states-area} in Sections~\ref{sec:storage-proofs} and~\ref{sec:area-law}, while collecting exterior-pinning, sharpness, and auxiliary spectral verifications in Appendix~\ref{app:aux}. Finally, in Section~\ref{sec:discussion} we discuss the boundaries of these methods and state two conjectures and two open questions.
+
+\section{Local-bath collar estimates in two dimensions}\label{sec:local-al}
+
+The two-dimensional area law of~\cite{AL26} gives a sublinear collar mutual-information bound (\cite[Proposition~9.6]{AL26}) for the unique ground state of a finite-range Hamiltonian on a finite square-lattice domain. In Section~\ref{sec:swap-angular}, we need that collar bound inside a planar square chart even when the Hamiltonian couples outside the chart to the rest of the lattice, to an auxiliary space~$\mathcal{H}_F$ of arbitrary dimension, and to a bounded nonlocal pin supported strictly outside the chart.
+
+Here we state two local-bath collar theorems with constants independent of $L$, $D$, and $\dim\mathcal{H}_F$. In Theorem~\ref{thm:local-collar-exact} we handle exact local indistinguishability by unpinned spectral filtering, with no bath compression. In Theorem~\ref{thm:local-collar-bath} we handle general gapped pinned Hamiltonians by exterior energy compression and backward-evolution localization. We can also deduce Theorem~\ref{thm:local-collar-exact} from Theorem~\ref{thm:local-collar-bath} by taking $K_{\mathrm{ext}} := \Delta(I-E)$, as we check in the first paragraph of the proof of Theorem~\ref{thm:local-collar-exact}. We keep Theorem~\ref{thm:local-collar-exact} separate because its proof avoids bath compression. Both proofs use the local scanner reduction of Lemma~\ref{lem:local-scanner}, where we run~\cite[Sections~3 and~5--9]{AL26} inside the chart without touching any exterior term. Since we check~\cite{AL26} step by step with an exterior bath in both proofs, we place them in Appendix~\ref{app:collar}.
+
+\subsection{Patch geometry and standing conventions}\label{subsec:patch-setup}
+
+Let $\Lambda$ be either the open $L \times L$ square grid $\{0,\dots,L-1\}^2$ or the periodic torus $(\mathbb{Z}/L\mathbb{Z})^2$, with local Hilbert space $\mathbb{C}^q$ ($q \ge 2$) at each site and $\mathcal{H}_\Lambda = \bigotimes_{x \in \Lambda}\mathbb{C}^q$. Let
+\begin{equation}\label{eq:phys-ham}
+H = \sum_{i \in I} h_i, \qquad h_i = h_i^*, \qquad \operatorname{supp}(h_i) \subseteq X_i, \qquad \|h_i\| \le J, \qquad \operatorname{diam}_{d_\Lambda}(X_i) \le \rho,
+\end{equation}
+be a finite-range Hamiltonian on $\Lambda$ with fixed integers $q \ge 2$, $\rho \ge 1$ and fixed $J > 0$, where $I$ indexes the distinct nonempty supports $X_i \subseteq \Lambda$ of graph diameter at most~$\rho$, each with an anchor $a_i \in X_i$. Let $\mathcal{H}_F$ be an arbitrary finite-dimensional auxiliary Hilbert space (possibly~$\mathbb{C}$).
+
+On a first reading, we may treat the chart-enlargement constants below as fixed parameters depending only on $(q,\rho,J,\Delta_0)$. They come directly from the safe-box bootstrap of~\cite{AL26}. Given a gap lower bound $\Delta_0 > 0$, we set $J_1 := \max\{J, 1, \Delta_0\}$. We let $D_0 > 2\rho + 10$, $C_{\mathrm{pad}} \ge 1$, $e_0 \in (0,1)$, $\ell_{\mathrm{boot}} = (1-e_0)/200000$, and $e_* = 2\cdot 10^{-6}$ be the fixed safe-box and bootstrap parameters of~\cite[Sections~3.2--3.3 and~9.4]{AL26} for local interaction parameters $(q,\rho,J_1,\Delta_0/2)$, and we let
+\[
+K_{\mathrm{boot}} := \max\Bigl\{0,\; \Bigl\lceil \frac{\log(e_*/e_0)}{\log(1-\ell_{\mathrm{boot}})} \Bigr\rceil\Bigr\}
+\]
+be the fixed finite number of safe-box bootstrap iterations in~\cite[Proposition~9.5]{AL26}. Fix chart-enlargement constants
+\begin{equation}\label{eq:chart-constants}
+M_2 := \max\bigl\{32,\; 8\cdot 2^{K_{\mathrm{boot}}},\; 4(C_{\mathrm{pad}}+2),\; 10(D_0+1)\bigr\}, \qquad
+M_1 := 4 M_2, \qquad M_0 := 2 M_1,
+\end{equation}
+depending only on $(q,\rho,J,\Delta_0)$. Fix an integer scale $s \ge 1$ and a center site $x_0 \in \Lambda$. On the torus, we assume $L > 4(M_0+2)s$ so that the closed sup-norm square $\Omega_{(M_0+2)s}$ of radius $(M_0+2)s$ around $x_0$ embeds isometrically into~$\mathbb{Z}^2$ for the torus metric, and we take $\widehat\Lambda = \Lambda$ and $\widehat\omega = \omega$. On the open grid, we embed $\Lambda$ in a padded square $\widehat\Lambda \subset \mathbb{Z}^2$ containing $\Omega_{(M_0+2)s}$, and we add the commuting product field $\sum_{x\in\widehat\Lambda\setminus\Lambda}\Delta_0(I - |0\rangle\langle 0|_x)$ to $H$ (or to $H_{\mathrm{tot}}$ in Theorem~\ref{thm:local-collar-bath}). We thereby preserve the ground energy, the spectral gap $\Delta_0$, the interaction bound $J_1 = \max\{J,1,\Delta_0\}$, and all entropies of subsets of $\Lambda\cup F$, since the padded ground state is the product $\widehat\omega = \omega \otimes |0\cdots 0\rangle_{\widehat\Lambda\setminus\Lambda}$. We write $\Omega_r$ for the concentric square of sup-norm radius $r$ around $x_0$ in this planar chart, and we set $\Omega_{\mathrm{patch}} := \Omega_{M_0 s}$.
+
+Following~\cite[Definition~9.3]{AL26}, for positive integers $(u,s_0)$, a \emph{template} $T \subset \mathbb{Z}^2$ with parameters $(u,s_0)$ is a nonempty finite union $T = \bigcup_{a=1}^{N_0} (P_a \cap \mathbb{Z}^2)$ of lattice samples of closed convex rectangles or triangles of sup-norm diameter at most~$s_0$ with side slopes in $\{0,\infty,1,-1\}$, satisfying $\operatorname{diam}_\infty(T) \le u$ and $u \ge C_{\mathrm{tpl}} N_0(s_0 + 1)$, where $C_{\mathrm{tpl}}$ is the fixed numerical constant of~\cite[Definition~9.3]{AL26}. For $j \ge 0$, write $T_j := T + ([-j,j]^2 \cap \mathbb{Z}^2)$.
+
+\subsection{The two local collar theorems}\label{subsec:local-collar-statements}
+
+\begin{theorem}[Exact-TQO local collar bound]\label{thm:local-collar-exact}
+Let $H = \sum_{i\in I} h_i - E_{\mathrm{orig}} I_\Lambda$ be an admissible Hamiltonian~\eqref{eq:phys-ham} on $\Lambda$ shifted by an arbitrary scalar $E_{\mathrm{orig}} \in \mathbb{R}$ so that its ground energy is $0$, with spectral gap $\Delta > 0$ above a $D$-dimensional ground space $\operatorname{Im} P$: $H P = 0$ and $H \ge \Delta(I_\Lambda - P)$. Assume every individual interaction support $X_i$ satisfies scalar compression $P h_i P = c_i P$ for some $c_i \in \mathbb{R}$ (in particular, this holds whenever every square of side $R \ge 2\rho + 1$ is locally indistinguishable). Let $\Omega_{\mathrm{patch}} = \Omega_{M_0 s}$ be a planar chart as in Section~\ref{subsec:patch-setup} (with $\Delta_0 = \Delta$), and suppose $E$ is an orthogonal projection on $\mathcal{H}_{\Lambda \setminus \Omega_{\mathrm{patch}}} \otimes \mathcal{H}_F$ that commutes with $P \otimes I_F$ and satisfies $(P \otimes I_F) E (P \otimes I_F) = |\Psi\rangle\langle\Psi|$ for a unit vector $\Psi \in (\operatorname{Im} P) \otimes \mathcal{H}_F$. Then there exist constants $C, u_* > 0$ depending only on $(q,\rho,J,\Delta)$ (independent of $D, L, s, \dim\mathcal{H}_F$, and $E$) such that for every template $T \subset \mathbb{Z}^2$ with parameters $(u, s_0)$ satisfying $u_* \le u \le s^2$, $L_u := \lfloor u^{1 - 10^{-5}} \rfloor \le s_0$, $T_{L_u} \subseteq \Omega_{3s}$, and $\operatorname{dist}_\infty(T, \partial \Omega_{\mathrm{patch}}) > 4 D_0 s_0 + 2 L_u$,
+\begin{equation}\label{eq:exact-collar}
+I_{\widehat\Psi}\bigl(T : (\widehat\Lambda \setminus T_{L_u}) \cup F\bigr) = I_\Psi\bigl(T\cap\Lambda : (\Lambda \setminus T_{L_u}) \cup F\bigr) \le C u^{1 - 10^{-5}}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[General compressed-bath local collar bound]\label{thm:local-collar-bath}
+Let $H = \sum_{i \in I} h_i$ be as in~\eqref{eq:phys-ham} on $\Lambda$, let $\mathcal{H}_F$ be an arbitrary finite-dimensional auxiliary Hilbert space, and let $\Omega_{\mathrm{patch}} = \Omega_{M_0 s}$ be a planar chart as in Section~\ref{subsec:patch-setup}. Let $K_{\mathrm{ext}}$ be a Hermitian operator supported strictly on $(\Lambda \setminus \Omega_{\mathrm{patch}}) \cup F$ with $\|K_{\mathrm{ext}}\| \le C_K$ for a fixed constant $C_K \ge 0$ (the proof in Appendix~\ref{subsec:local-bath} compresses the exterior spectrum directly, so the resulting constants do not in fact depend on $C_K$). Suppose that $H_{\mathrm{tot}} := H \otimes I_F + K_{\mathrm{ext}}$ has a unique normalized ground vector~$\omega$ with ground energy $E_0$ and global spectral gap at least $\Delta_0 > 0$:
+\[
+H_{\mathrm{tot}} - E_0 I \ge \Delta_0(I - |\omega\rangle\langle\omega|).
+\]
+Then there exist constants $C, s_{\mathrm{ch}}, u_* > 0$ depending only on $(q,\rho,J,\Delta_0,C_K)$ (independent of $L, s, \dim\mathcal{H}_F$, and $K_{\mathrm{ext}}$) such that for all $s \ge s_{\mathrm{ch}}$ and every template $T \subset \mathbb{Z}^2$ with parameters $(u, s_0)$ satisfying $u_* \le u \le s^2$, $L_u := \lfloor u^{1 - 10^{-5}} \rfloor \le s_0$, $T_{L_u} \subseteq \Omega_{3s}$, and $\operatorname{dist}_\infty(T, \partial\Omega_{\mathrm{patch}}) > 4 D_0 s_0 + 2 L_u$,
+\begin{equation}\label{eq:bath-collar}
+I_{\widehat\omega}\bigl(T : (\widehat\Lambda \setminus T_{L_u}) \cup F\bigr) = I_\omega\bigl(T\cap\Lambda : (\Lambda \setminus T_{L_u}) \cup F\bigr) \le C u^{1 - 10^{-5}}.
+\end{equation}
+\end{theorem}
+
+
+\section{Information estimates within a planar patch}\label{sec:swap-angular}
+
+We first give a local version of the two-copy argument in
+\cite[Lemma~3.3]{PE26}. Two features will be important. The propagation
+error is counted at each retained site using its own distance from
+the buffer. We also stop at a trace distance estimate, so the entropy
+cost can later be charged to just the newly added sites.
+
+We write $\mathcal P$ for a square lattice patch and group all other degrees
+of freedom into a finite-dimensional exterior register
+$\mathcal E$ (which may include a reference). Our Hamiltonian
+has bounded finite-range terms inside $\mathcal P$, an arbitrary
+term on $\mathcal E$, and boundary terms that meet $\mathcal P$ only in
+a fixed-width rim. On those boundary terms, we ask for a uniform bound on
+the sum of norms incident to each patch site, while we leave their action on
+$\mathcal E$ unrestricted. If we absorb the rest of the lattice into $\mathcal E$, we can always place the rim inside an ordinary part of a larger patch. We assume a unique normalized ground vector $\omega$ (with density matrix $\sigma$) and a uniform spectral gap.
+We measure all spatial distances in this section in the sup norm, and we set the distance to the empty set or to a purely exterior register to infinity. Every constant below is uniform in the patch size, in $\dim\mathcal E$, and in the internal Hamiltonian on~$\mathcal E$.
+
+\subsection{A swap estimate with a nonuniform buffer}
+
+\begin{theorem}[Local swap estimate]\label{thm:swap}\label{thm:local-swap-reset}
+Partition the system into $A,Q,C$ with the exterior and the entire
+rim in $C_0\subseteq C$, and let $A_0\subseteq A$. Let $Z$ be the
+union of supports of interior terms crossing $A\mid A^c$, and put
+$B=Q\cup Z$. There is a rate $\mu>0$ depending only on the interior
+interaction bounds with the following property. Suppose $u\ge1$ and
+\begin{equation}\label{eq:buffer-sum}
+ \sum_{x\in(A_0\cup C_0)\cap\mathcal P}
+    e^{-\mu\,{\rm dist}(x,B)}
+       \le M e^{-\nu u},\qquad I_\omega(A:C)\le b.
+\end{equation}
+For fixed $M,\nu>0$ there are uniform $C_1,c>0$ such that
+\[
+ \tfrac12\|\sigma_{A_0C_0}-\sigma_{A_0}\otimes\sigma_{C_0}\|_1
+       \le C_1 e^{4b-cu}.
+\]
+\end{theorem}
+
+We give the proof in Appendix~\ref{subsec:proof-thm-swap}. Starting from Uhlmann's fidelity formula~\cite{Uhl76}, we build a doubled-buffer contraction $W_Q$ and evolve it under the interior-only Hamiltonian via~\cite[Lemma~4.1]{AL26}. We then average over on-site unitaries on the retained cores, filter with a Gaussian of variance~$u$, and take a polar decomposition to get a unitary supported off both cores.
+
+\subsection{Conditioning on a collection of grid cells}
+
+For the rest of this section, we work with the systems of
+Theorems~\ref{thm:local-collar-exact} and~\ref{thm:local-collar-bath}.
+In the exact case, we use the unique ground vector of
+$H\otimes I_F+\Delta(I-E)$ in the swap estimate. In the general
+case, we use the original Hamiltonian $H_{\rm tot}$ and its original ground state. No time evolution in this section involves the compressed Hamiltonian.
+
+For an integer length $\ell$, we adopt the following chart convention. We fix a
+central window $\Omega_{4\ell}$ inside a concentric chart of radius
+$C_{\rm patch}\ell$ on which the
+Hamiltonian is ordinary and local (with all nonlocal terms outside
+the chart), and we assume that the gap is bounded below by $\Delta_0>0$ and that the added
+exterior term has bounded norm as in Section~\ref{sec:local-al}.
+We may take
+\[
+       C_{\rm patch}=100(M_0+D_0+\rho+10)
+\]
+or any larger fixed constant, where $M_0$ and $D_0$ are as in
+Section~\ref{subsec:patch-setup} and we take the larger constants if the
+two collar theorems differ. We require the chart to fit without wrapping
+on the torus ($2 C_{\rm patch}\ell+4<L$), or else we use product padding on the open grid;
+with these margins, rounding the center by at most one lattice unit has no effect.
+To apply Theorem~\ref{thm:swap}, we take $\mathcal P$ to be the inner square
+of radius $12\ell$ and put all remaining registers into $\mathcal E$, so that
+the interaction range bounds both the rim width and the sum of incident
+norms. We also take $\ell$ above a fixed threshold so that the rim lies
+outside $\Omega_{10\ell}$.
+
+\begin{proposition}[Conditional information of a cell]\label{prop:cell}
+Fix $a>0$. Let $G$ be the lattice sample of an axis-parallel half-open grid square
+of side $1\le r\le\ell$ contained in $\Omega_{4\ell}$. Let $B$ be
+any union of other sampled squares of this grid in the window,
+including the empty union.
+Suppose $C$ is disjoint from $G\cup B$ and its physical sites inside the patch $\mathcal P$ satisfy
+$\operatorname{dist}_\infty(G_{\mathrm{amb}}, C\cap\mathcal P)\ge ar$, where $G_{\mathrm{amb}}$ is the ambient square of $G$. It can include the entire
+exterior $\mathcal E$. Then for uniform $C_1,K$ depending also on $a$,
+\begin{equation}\label{eq:conditional-cell}
+          I_\omega(G:C\mid B)\le C_1(1+\log r)^K .
+\end{equation}
+We may use all physical sites and $F$ as separate registers in this
+statement, putting back the original tensor factors of $\mathcal E$.
+\end{proposition}
+
+In the proof (Appendix~\ref{subsec:proof-prop-cell}), we combine Section~\ref{sec:local-al} with Theorem~\ref{thm:swap} to get a coarse separation bound at distance $v^\beta$, and we then fill $G$ by a multiscale rectangular tiling with two ordered tile families and polylogarithmically many exceptional sites.
+
+\subsection{Angular separation down to a fixed radius}
+
+Here we sharpen \cite[Proposition~3.4]{PE26} from logarithmic separation $O(\log L)$ down to a constant corner radius $s_* = O(1)$. We need $s_* = O(1)$ in Section~\ref{sec:storage-proofs} so that the corner set~$T$ has only $O((L/R)^2)$ sites. At dyadic scale~$s$, we use the buffer width $f_s(x) = \sqrt{s\max\{s,d(x)\}}$. Near the corners it stays $O(s)$, while along the sides it widens to $O(\sqrt{s\ell})$, so the spatial sum in~\eqref{eq:buffer-sum} decays as $O(e^{-cs})$ independently of~$\ell$.
+
+\begin{theorem}[Angular separation]\label{thm:angular}\label{thm:angular-decoupling}
+Use the chart convention above, centered on an axis-parallel rectangle
+$\overline X$ of side lengths at most $2\ell$, with corner set
+$\mathcal V$. Put
+\[
+        d(x)=\min\{\ell,{\rm dist}(x,\mathcal V)\}.
+\]
+There are uniform constants $\ell_*,s_*,C_{\rm ang}$ with the following
+property. Suppose $\ell\ge\ell_*$, $X\subseteq\overline X$ is a set
+of sites, and $Y$ contains the reference and all sites outside the
+$6\ell$-neighborhood of $\overline X$. If
+\begin{equation}\label{eq:tapered}
+      {\rm dist}(x,Y\cap\mathcal P)\ge
+       \tfrac12\max\{s_*,d(x)\} \qquad (x\in X),
+\end{equation}
+then $I_\omega(X:Y)\le C_{\rm ang}$.
+\end{theorem}
+
+\begin{proof}
+We run through the scales $s=\ell,\ell/2,\ldots$ down to the last scale with
+$s\ge s_*$, which is strictly less than $2s_*$. Except at
+that last scale, we set $X_s=\{x\in X:d(x)\ge s\}$, and at the last
+scale we set $X_s=X$. For $x\in X_s$ and $y\in Y\cap\mathcal P$, we then have
+\begin{equation}\label{eq:sep-one}
+        \|x-y\|_\infty\ge \tfrac14\max\{s,d(x)\}.
+\end{equation}
+The key variable width is
+\[
+ f_s(x)=\sqrt{s\max\{s,d(x)\}},\qquad
+ P_s(U,h)=\bigcup_{x\in U\cap\mathcal P}
+       \{z\in\mathcal P:\|z-x\|_\infty\le h f_s(x)\}.
+\]
+Whenever we pad $Y$, we include $\mathcal E$ as well. Notice that
+$f_s$ is $1/2$-Lipschitz, satisfies $s\le f_s\le\ell$, and obeys
+$f_{2s}\ge\sqrt 2\,f_s$ whenever the previous scale exists.
+We fix $h=1/100$ and $\lambda=h/40$.
+
+At scale $s$, we form
+\[
+ A_0=P_s(X_s,h),\qquad C_0=P_s(Y,h),\qquad C=P_s(Y,6h/5).
+\]
+We let $A$ be the union of lattice samples of half-open grid cells
+of side $\lambda s$ that meet $P_s(X_s,6h/5)$. From the angular hypothesis, we have enough room for these enlargements, since
+$f_s(x)+f_s(y)\le 2\max\{s,d(x)\}+\|x-y\|_\infty/2$.
+By \eqref{eq:sep-one}, the total padding on both sides, including
+grid rounding, is at most
+$(6h/5)(8+1/2)\|x-y\|_\infty+4\lambda\|x-y\|_\infty$, so
+each selected ambient cell lies in $\Omega_{4\ell}$ at distance at least $s/8$
+from $C\cap\mathcal P$. The buffer $Q$
+and the crossing supports $Z$ of Theorem~\ref{thm:swap} then lie in
+$\Omega_{8\ell}$, while $C_0$ contains the whole rim and the exterior.
+
+For each $z\in A_0$, we pick a center $x$ that witnesses membership, so that
+$f_s(z)\le(1+h/2)f_s(x)$ and the distance from $z$ to the complement
+of $A$ is at least $(h/5)f_s(x)$. The same bound holds for
+$C_0$ relative to $C$ on physical sites, and crossing supports reduce this distance by at
+most an additional $\rho$ since each contains
+a site outside $A$ and one outside $C$. For $s_*$ sufficiently
+large, every physical core site therefore lies at distance at least $c_1 f_s(z)$
+from $Q\cup Z$. When we check \eqref{eq:buffer-sum}, we count $O(s^2)$
+sites with $d(z)\le s$ if $s<\ell$, and for each dyadic range
+$2^j s\le d(z)<2^{j+1}s$ we have at most $C_2 (2^j s)^2$ sites,
+including the final range with $d(z)=\ell$ since
+$|\mathcal P|=O(\ell^2)$ (which also covers $s=\ell$). We thus bound the sum by
+\[
+       C_3 \sum_{j\ge0}(2^j s)^2
+                    \exp(-c_2 s\,2^{j/2}) \le C_4 e^{-c_3 s}.
+\]
+All constants are independent of the initial scale.
+
+Write $J_s=I_\omega(A_0:C_0)$ for the current cores. We show that,
+if $J_{2s}\le1$, then
+\begin{equation}\label{eq:angular-recursion}
+       J_s\le J_{2s}+C_5s^2e^{-c_4s}.
+\end{equation}
+At the first step, we set $J_{2s}=0$, $X_{2s}=\varnothing$, and an empty old group.
+Otherwise we take $A_{\rm old}$ to be the union of selected cells
+that meet $P_s(X_{2s},6h/5)$. Since $6h/5+\lambda<\sqrt2 h$, we have
+\[
+ A_{\rm old}\subseteq P_{2s}(X_{2s},h),\qquad
+ C\subseteq P_{2s}(Y,h).
+\]
+and hence $I_\omega(A_{\rm old}:C)\le J_{2s}$. Every remaining selected cell
+meets the padding of the new layer $X_s\setminus X_{2s}$.
+After the first step, this layer lies in the union of the four
+radius-$2s$ corner squares, where its
+padding is $O(s)$ since $f_s\le\sqrt 2 s$; at the first step, the entire rectangle already has diameter at most $2s$.
+In either case, only a bounded number of grid cells remain, and we add them one at a time by the chain rule and
+Proposition~\ref{prop:cell} with all previously selected cells as the
+conditioning set. If we increase $s_*$ so that $\lambda s\ge1$, we have
+\[
+          I_\omega(A:C)\le J_{2s}+C_6(1+\log s)^K.
+\]
+From Theorem~\ref{thm:swap} with $u=s$, we get trace distance at most
+$C_7 e^{-c_5s}$ from the product of the core marginals, since the
+fixed polylogarithm is $o(s)$ (empty targets have zero information
+and need no estimate).
+
+Finally, we set $U=A_0\cap A_{\rm old}$ and $W_{\rm new}=A_0\setminus U$.
+From the inclusion above, we have $I_\omega(U:C_0)\le J_{2s}$,
+and $W_{\rm new}$ contains $O(s^2)$ sites. In the product of the core
+marginals, $I(W_{\rm new}:C_0\mid U)$ vanishes, so we apply Alicki--Fannes--Winter conditional-entropy continuity~\cite[Lemma~2]{AFW16}, which bounds the change in $S(W_{\rm new}\mid Z)$ at trace distance $\delta$ by $2\delta\log\dim\mathcal{H}_{W_{\rm new}} + (1+\delta)h_2(\delta/(1+\delta))$, to $W_{\rm new}$ given $U$ and given $UC_0$. Since only the dimension of $W_{\rm new}$ enters, the original conditional information is at most $C_5s^2e^{-c_4s}$, and by the chain rule we arrive at~\eqref{eq:angular-recursion}.
+When we sum these errors over the dyadic scales, the total is less than one for
+a fixed sufficiently large $s_*$, which closes the induction. At the
+last scale, the cores contain $X$ and $Y$, so by data processing we complete the proof.
+\end{proof}
+
+\subsection{A local area law by boundary contours}
+
+From the conditional estimate, we also get a direct route to an area
+bound. For a connected boundary of length $p$, we need only
+$O(p/r)$ grid cells at scale $r$, and if we pass first to individual
+boundary contours, this count holds even for a set with many holes.
+
+\begin{corollary}[Local area law]\label{cor:local-area}
+Under the same chart convention, if $A'$ is any subset of a central
+box of side at most $\ell$, then
+\[
+             S_\omega(A')\le C\,|\partial_{\mathbb Z^2}A'|.
+\]
+The perimeter counts edges in the ambient planar lattice, including
+edges into any padded region.
+\end{corollary}
+
+In Appendix~\ref{subsec:proof-cor-local-area}, we decompose the dual edge boundary of $A'$ into simple cycles, cover each cycle interior by maximal dyadic squares with $O(p/r)$ cells at scale $r$, and sum Proposition~\ref{prop:cell} across scales.
+
+
+\section{The storage bounds: proofs of Theorems~\ref{thm:exact-storage} and~\ref{thm:approx-storage}}
+\label{sec:storage}\label{sec:storage-proofs}
+
+Throughout this section $\Lambda$ is the open $L\times L$ grid or the $L\times L$ torus, $H=\sum_X h_X$ with
+$\operatorname{diam}_{d_\Lambda}X\le\rho$ and $\|h_X\|\le J$, and $P$ is the spectral projection of $H$ onto its lowest
+$D$ eigenvalues. We shift energies so that these eigenvalues lie in $[0,w]$, and we assume that all other eigenvalues are
+$\ge w+\Delta$. In Theorem~\ref{thm:exact-storage} we have $w=0$. A \emph{square of side $R$} is a set $I\times I'\subseteq\Lambda$
+where $I,I'$ are (cyclic, on the torus) integer intervals of length $R\le L$.
+
+\subsection{Correctable sets, purification, and the exact exterior pin}
+\label{subsec:pin-exact}
+
+\begin{definition}\label{def:correctable}
+A set $Q\subseteq\Lambda$ is \emph{correctable} for $P$ if $POP\in\mathbb{C}P$ for every $O\in\mathcal{B}(\mathcal{H}_Q)$.
+\end{definition}
+Note that every subset of a correctable set is correctable. We fix an isometry $V:\mathbb{C}^D\to\operatorname{Im}P$ and an orthonormal
+basis $(|\alpha\rangle)_{\alpha=1}^D$ of $\mathbb{C}^D$, write $|\psi_\alpha\rangle=V|\alpha\rangle$ with a reference system $F\cong\mathbb{C}^D$, and set
+\begin{equation}\label{eq:purification}
+|\Phi\rangle=D^{-1/2}\sum_{\alpha}|\alpha\rangle|\alpha\rangle_F,\qquad
+|\Psi\rangle=(V\otimes I_F)|\Phi\rangle=D^{-1/2}\sum_\alpha|\psi_\alpha\rangle|\alpha\rangle_F .
+\end{equation}
+Since $\Psi$ is pure on $\Lambda F$ and $\rho^\Psi_F=I_F/D$, we have $S_\Psi(F)=\log D$ and $S_\Psi(\Lambda F)=0$.
+
+Since every code state shares the same reduced density matrix $\rho_Q$ on a correctable set~$Q$, the Schmidt partners of an eigenbasis of $\rho_Q$ are mutually orthogonal on $Q^c$, so we can build an exterior projection $E$ on $Q^c F$ that isolates $|\Psi\rangle$ without touching~$Q$.
+
+\begin{lemma}[Exact exterior pin]\label{lem:exact-pin}
+Let $Q\subseteq\Lambda$ be correctable for $P$ and put $Q^c=\Lambda\setminus Q$. There is an orthogonal projection $E$ on
+$\mathcal{H}_{Q^c}\otimes\mathcal{H}_F$ such that, writing $E$ also for $I_Q\otimes E$:
+\begin{enumerate}
+\item $E$ maps $\operatorname{Im}P\otimes\mathcal{H}_F$ into itself, and $E|_{\operatorname{Im}P\otimes\mathcal{H}_F}=|\Psi\rangle\langle\Psi|$;
+\item $E$ commutes with $P\otimes I_F$;
+\item if $w=0$, the operator $G=H\otimes I_F+\Delta(I-E)$ has $\Psi$ as its unique ground state, with eigenvalue $0$, and
+$G\ge\Delta$ on $\Psi^\perp$.
+\end{enumerate}
+\end{lemma}
+
+See Appendix~\ref{subsec:proof-sec4-pins} for the explicit Schmidt-basis verification.
+
+\subsection{Padding open boundaries}\label{subsec:padding}
+
+\begin{lemma}[Padding]\label{lem:padding}
+Let $\Lambda$ be the open grid and $\widehat\Lambda\supseteq\Lambda$ any finite square of $\mathbb{Z}^2$ containing it. Put
+$\widehat H=H+\sum_{x\in\widehat\Lambda\setminus\Lambda}(w+\Delta)(I-|0\rangle\langle0|_x)$. Then $\widehat H$ has range $\rho$ and
+strength $\max(J,w+\Delta)$. Its lowest $D$ eigenvalues are those of $H$, with spectral projection
+$\widehat P=P\otimes|0\cdots0\rangle\langle0\cdots0|$, and all other eigenvalues are $\ge w+\Delta$. If $\widehat Q\subseteq\widehat\Lambda$
+and $\widehat Q\cap\Lambda$ is correctable for $P$, then $\widehat Q$ is correctable for $\widehat P$. If $\mathcal{D}$ is a decoder from
+$\Lambda\setminus(\widehat Q\cap\Lambda)$ for $P$, then $\mathcal{D}\circ\operatorname{Tr}_{(\widehat\Lambda\setminus\Lambda)\setminus\widehat Q}$ is a decoder from
+$\widehat\Lambda\setminus\widehat Q$ for $\widehat P$ with the same entanglement fidelity. The purification becomes
+$\widehat\Psi=\Psi\otimes|0\cdots0\rangle$, so all entropies of subsets of $\Lambda F$ are unchanged.
+\end{lemma}
+
+Since the padding terms commute with~$H$ and fix $|0\cdots 0\rangle$ with gap $w+\Delta$, we verify all claimed properties directly in Appendix~\ref{subsec:proof-sec4-pins}.
+
+On the open grid, every rectangle with sides $\le R\le L$ lies inside a square of side $R$, so every set $\widehat Q$ whose intersection with $\Lambda$ is such a rectangle satisfies the hypothesis of Lemma~\ref{lem:padding}.
+
+\subsection{The checkerboard}\label{subsec:checkerboard}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_checkerboard_taper.pdf}
+\caption{Checkerboard partition $\Lambda = \mathsf{A}\sqcup\mathsf{B}\sqcup T$ of cell side $\ell$ with constant-radius corner-erosion squares $T$ (radius $s_*$) and local planar chart $N_X$ (Section~\ref{subsec:checkerboard}), paired with the tapered angular-separation buffer $f_s(x) = \sqrt{s\,\max\{s,d(x)\}}$ around a single retained cell $X = \bar{X}\setminus T$ (Theorem~\ref{thm:angular-decoupling}).}
+\label{fig:checkerboard}
+\end{figure}
+
+We fix an integer $\ell\ge2$ with $102\,\ell\le\min(R,L)$ and partition each coordinate of $\Lambda$ into consecutive integer
+intervals of lengths in $[\ell,2\ell]$. On the torus, we use an \emph{even} number $k=2\lfloor L/(2\ell)\rfloor$ of near-equal
+intervals, whose lengths lie in $[\ell,\,1.03\ell+1]\subseteq[\ell,2\ell]$ since $L\ge102\ell$. We call the products of these intervals
+\emph{cells}, and we color the cell with indices $(a,b)$ black if $a+b$ is even and white otherwise, which is consistent on the torus since $k$ is even. Each cell $\bar X$ is a rectangle with four \emph{corner sites} $V_{\bar X}$. Taking the constant $s_*\ge1$
+of Theorem~\ref{thm:angular}, we set
+\[
+T=\{x\in\Lambda:\ \operatorname{dist}_\infty(x,\textstyle\bigcup_{\bar X}V_{\bar X})\le s_*\},\qquad X=\bar X\setminus T,
+\]
+and we let $\mathsf A$ and $\mathsf B$ be the unions of the retained black and white cells $X$, so that $\Lambda=\mathsf A\sqcup\mathsf B\sqcup T$.
+We have $N_{\rm cell}\le(L/\ell+1)^2\le4(L/\ell)^2$ cells in total, and $|T|\le4N_{\rm cell}(2s_*+1)^2$.
+
+\begin{lemma}[Separation in the checkerboard]\label{lem:checkerboard-separation}
+Assume $s_*<\ell$. Let $\bar X$ be a black cell, $X=\bar X\setminus T$, and $d(x)=\min(\ell,\operatorname{dist}_\infty(x,V_{\bar X}))$. For every
+other black cell $\bar X'$ and every $x\in X$,
+\[
+\operatorname{dist}_\infty(x,\bar X')\ \ge\ \max\big(s_*,\,d(x)\big).
+\]
+The same holds for white cells.
+\end{lemma}
+
+This coordinatewise distance check is verified in Appendix~\ref{subsec:proof-sec4-pins}.
+
+\subsection{The input from Section~\ref{sec:swap-angular}}\label{subsec:input-angular}
+
+We use Theorem~\ref{thm:angular} in the following form, which is how it is stated and proved in
+Section~\ref{sec:swap-angular}. Put $J_{\rm eff}:=\max(J,W+\Delta)$; by Lemma~\ref{lem:padding} it bounds the interaction strength of the padded Hamiltonian (with $W=0$ in the exact case).
+
+\begin{quote}
+\textbf{(I1).} \emph{Given $\gamma_0,\kappa_0>0$, there exist $C_{\rm patch}\ge1000$, depending only on $(q,\rho,J_{\rm eff},\gamma_0)$, and
+$\ell_*,s_*,C_{\rm ang}$, depending on $(q,\rho,J_{\rm eff},\gamma_0,\kappa_0)$, with the following property. Let $\bar X$ be an axis-parallel
+rectangle with sides $\le2\ell$, corner set $V$ and center $c_X$, where $\ell\ge\ell_*$. Let $N_X$ be the closed sup-norm ball of radius
+$C_{\rm patch}\ell$ about $c_X$, and suppose $N_X$ is a planar chart; on the torus this means $2C_{\rm patch}\ell+4<L$. Let
+$G=\widehat H\otimes I_F+K$, where $\widehat H$ has local parameters $(q,\rho,J_{\rm eff})$, $K$ is self-adjoint on
+$\mathcal{H}_{\widehat\Lambda\setminus N_X}\otimes\mathcal{H}_F$ with $\|K\|\le\kappa_0$ (the constants from Section~\ref{sec:swap-angular} are independent of $\kappa_0$), $G$ has a unique ground state $\omega$, and
+$G$ has gap $\ge\gamma_0$; there is no restriction on $\dim F$. Let $X\subseteq\bar X$, and let $Y$ contain $F$ and all sites outside the
+$6\ell$-neighborhood of $\bar X$, satisfying
+\[
+\operatorname{dist}_\infty(x,Y\cap\widehat\Lambda)\ge\tfrac12\max\bigl(s_*,d(x)\bigr) \qquad (x\in X),
+\]
+where $d(x)=\min(\ell,\operatorname{dist}_\infty(x,V))$. Then $I_\omega(X:Y)\le C_{\rm ang}$.}
+\end{quote}
+
+In the exact case it rests on Theorem~\ref{thm:local-collar-exact}; in the approximate case, on
+Theorem~\ref{thm:local-collar-bath}.
+
+\subsection{Proof of Theorem~\ref{thm:exact-storage}}\label{subsec:proof-exact}
+
+\begin{theorem}[$=$ Theorem~\ref{thm:exact-storage}]\label{thm:exact-restated}
+There is $C<\infty$ depending only on $(q,\rho,J,\Delta)$ such that the following holds. Let $w=0$, and suppose every square
+of side $R$ in $\Lambda$ is correctable for $P$. Then $\log D\le C\,(L/R)^2$.
+\end{theorem}
+
+\begin{proof}
+\emph{Small $R$ and trivial cases.} We take $\ell_*$ and $s_*$ from (I1) with $\gamma_0=\Delta$ and $\kappa_0=\Delta$, and we enlarge
+$\ell_*$ so that $\ell_*>s_*$. Setting $c_*=8\lceil C_{\rm patch}\rceil$ and $R_0=c_*(\ell_*+1)$, if $R<R_0$ then we already have
+$\log D\le L^2\log q\le R_0^2\log q\,(L/R)^2$. We may therefore assume $R\ge R_0$, and in particular $R \ge 2\rho+1$ since $C_{\rm patch} > 100\rho$, so every interaction support lies inside a correctable $R$-square and satisfies $P h_i P = c_i P$.
+
+\emph{Set-up.} We set $\ell=\lfloor R/c_*\rfloor\ge\ell_*$, so that $R/(2c_*)\le\ell$ and $102\ell\le\min(R,L)$, and we form the
+checkerboard of Section~\ref{subsec:checkerboard}. On the open grid, we pad to $\widehat\Lambda$, the closed
+$2\lceil C_{\rm patch}\rceil\ell$-neighborhood of $\Lambda$ in $\mathbb{Z}^2$ (Lemma~\ref{lem:padding}), so that for every cell $N_X$ lies in
+$\widehat\Lambda$ and $N_X\cap\Lambda$ is a rectangle with sides $\le2C_{\rm patch}\ell+1\le R/4+1\le R$. On the torus,
+$2C_{\rm patch}\ell+4\le R/4+4<L$, so $N_X$ is a planar chart; in both cases $N_X\cap\Lambda$ lies in a square of side $R$ and $N_X$ is
+correctable for $\widehat P$.
+
+\emph{Per-cell pins.} For each retained cell $X$, we apply Lemma~\ref{lem:exact-pin} to $Q=N_X$ and get a projection $E_X$ on
+$\mathcal{H}_{\widehat\Lambda\setminus N_X}\otimes\mathcal{H}_F$ such that $G_X=\widehat H\otimes I_F+\Delta(I-E_X)$ has the
+\emph{same} unique ground state $\widehat\Psi$ and gap $\ge\Delta$ for every $X$, so we can apply (I1) to $\omega=\widehat\Psi$ with
+$K=\Delta(I-E_X)$.
+
+\emph{Bounded information per cell.} We order the black retained cells as $X_1,\dots,X_{N_b}$, put
+$U_k=X_1\cup\dots\cup X_{k-1}$, and set $Y_k=\{F\}\cup U_k\cup(\widehat\Lambda\setminus N^{(6\ell)}(\bar X_k))$, where
+$N^{(6\ell)}$ denotes the $6\ell$-neighborhood. For every $x\in X_k$, we have distance $\ge\max(s_*,d(x))$ to $U_k$ by
+Lemma~\ref{lem:checkerboard-separation}, and distance $\ge6\ell\ge d(x)$ (as well as $\ge s_*$) to the far part, so from (I1) we get
+$I_{\widehat\Psi}(X_k:Y_k)\le C_{\rm ang}$. By the chain rule, $I(X:F\,|\,U)\le I(X:FU)$, and monotonicity
+($F\cup U_k\subseteq Y_k$), we have
+\begin{equation}\label{eq:chain-black}
+I_\Psi(\mathsf A:F)=\sum_{k=1}^{N_b}I_\Psi(X_k:F\,|\,U_k)\le\sum_{k}I_{\widehat\Psi}(X_k:Y_k)\le N_b\,C_{\rm ang}.
+\end{equation}
+The same bound holds for $\mathsf B$ with the white cells.
+
+\emph{Purity identity.} Since $\Psi$ is pure on $\mathsf A\sqcup(\mathsf B T)\sqcup F$, we have
+$S(\mathsf AF)=S(\mathsf BT)$ and $S(\mathsf BTF)=S(\mathsf A)$, whence
+\begin{equation}\label{eq:purity-identity}
+I_\Psi(\mathsf A:F)+I_\Psi(\mathsf BT:F)=2S_\Psi(F)=2\log D .
+\end{equation}
+We also have $I(\mathsf BT:F)=I(\mathsf B:F)+I(T:F\,|\,\mathsf B)\le I(\mathsf B:F)+2|T|\log q$, and when we combine this with
+\eqref{eq:chain-black}, we see that
+\[
+2\log D\le N_{\rm cell}\,C_{\rm ang}+2|T|\log q\le4\big(C_{\rm ang}+8(2s_*+1)^2\log q\big)(L/\ell)^2\le C\,(L/R)^2,
+\]
+since $\ell\ge R/(2c_*)$.
+\end{proof}
+
+\begin{remark}
+If $R\ge cL$ for a fixed $c\in(0,1]$, then $D\le\exp(C/c^2)$: the ground-state degeneracy is bounded independently of the
+system size.
+\end{remark}
+
+\subsection{Approximate correctability: proof of Theorem~\ref{thm:approx-storage}}\label{subsec:approx}
+
+We set $h=V^*HV$, which is a Hermitian operator on $\mathbb{C}^D$ with spectrum in $[0,w]$, and we write $\mathcal V(\sigma)=V\sigma V^*$. For a subset
+$Q$, we call a quantum channel $\mathcal{D}_Q:\mathcal{B}(\mathcal{H}_{\Lambda\setminus Q})\to\mathcal{B}(\mathbb{C}^D)$ a \emph{decoder}, and we define its
+\emph{entanglement fidelity} by
+\begin{align*}
+F_e(\mathcal{D}_Q)&=\big\langle\Phi\big|\big((\mathcal{D}_Q\circ\operatorname{Tr}_Q\circ\mathcal V)\otimes\mathrm{id}_F\big)(|\Phi\rangle\langle\Phi|)\big|\Phi\big\rangle\\
+&=\big\langle\Phi\big|(\mathcal{D}_Q\otimes\mathrm{id}_F)\big(\operatorname{Tr}_Q|\Psi\rangle\langle\Psi|\big)\big|\Phi\big\rangle .
+\end{align*}
+
+\begin{theorem}[$=$ Theorem~\ref{thm:approx-storage}]\label{thm:approx-restated}
+Given $(q,\rho,J,\Delta,W)$ there are $\varepsilon_*>0$ and $C<\infty$ such that the following holds. Suppose $w\le W$, and every
+square $Q$ of side $R$ admits a decoder with $F_e(\mathcal{D}_Q)\ge1-\varepsilon$, where $\varepsilon\le\varepsilon_*$. Put $M=(L/R)^2$. Then
+\begin{equation}\label{eq:approx-main}
+\log D\le C\,M\,\big[1+\sqrt\varepsilon\,\min(R^2,\log D)\big].
+\end{equation}
+(If $Q'\subseteq Q$ and $\mathcal{D}_Q$ is a decoder for $Q$, then $\mathcal{D}_Q\circ\operatorname{Tr}_{(\Lambda\setminus Q')\setminus(\Lambda\setminus Q)}$ is a decoder for $Q'$ with the same entanglement fidelity; so the hypothesis passes to every subset of a square of side $R$.) In particular $\log D\le2CM$ whenever $\varepsilon\le R^{-4}$, and also whenever $C\sqrt\varepsilon\,M\le\tfrac12$. For $R\ge cL$ the
+second condition is a fixed smallness condition on $\varepsilon$, depending only on $c$ and the constants.
+\end{theorem}
+
+\begin{lemma}[Approximate exterior pin]\label{lem:approx-pin}
+Let $\mathcal{D}_Q$ be a decoder with $F_e(\mathcal{D}_Q)\ge1-\varepsilon$, and put
+$E=(\mathcal{D}_Q^\dagger\otimes\mathrm{id}_F)(|\Phi\rangle\langle\Phi|)$, an operator on $\mathcal{H}_{\Lambda\setminus Q}\otimes\mathcal{H}_F$.
+Then $0\le E\le I$, and $\langle\Psi|E|\Psi\rangle=F_e(\mathcal{D}_Q)\ge1-\varepsilon$. Moreover $\langle a|E|a\rangle\le\varepsilon\|a\|^2$ for every
+$a\in\operatorname{Im}P\otimes\mathcal{H}_F$ with $a\perp\Psi$.
+\end{lemma}
+
+We verify the trace identity for the compression of $E$ onto $\operatorname{Im}P\otimes\mathcal{H}_F$ in Appendix~\ref{subsec:proof-sec4-pins}.
+
+To handle an arbitrary fixed band width $W$, we use the transpose identity $(h\otimes I)|\Phi\rangle = (I\otimes h^T)|\Phi\rangle$: when we subtract $I\otimes h^T$ on the reference register~$F$, we annihilate $|\Psi\rangle$ under $H\otimes I_F - I\otimes h^T$ while we leave the Hamiltonian strictly local inside the chart~$Q$.
+
+\begin{lemma}[Pinned Hamiltonian]\label{lem:approx-spectral}
+Let $E$ be as in Lemma~\ref{lem:approx-pin}, let $t=W+\Delta$, and assume $t\sqrt\varepsilon\le\Delta/8$. Put
+\[
+G=H\otimes I_F-I\otimes h^{T}+t(I-E),
+\]
+where $h^{T}$ is the transpose of $h$ in the basis $(|\alpha\rangle)$, acting on $F$. Then $G$ has a unique ground state $u$, with
+spectral gap $\ge\Delta/2$, and $\tfrac12\big\||u\rangle\langle u|-|\Psi\rangle\langle\Psi|\big\|_1\le\delta:=4t\sqrt\varepsilon/\Delta$.
+\end{lemma}
+
+We prove the Courant--Fischer gap bound and the pure-state trace-distance estimate in Appendix~\ref{subsec:proof-sec4-pins}.
+
+\begin{lemma}[Transfer of conditional information]\label{lem:cmi-transfer}
+Let $\omega,\omega'$ be states on $\Lambda F$ with $\tfrac12\|\omega-\omega'\|_1\le\delta\le1$. For disjoint $X,U\subseteq\Lambda$,
+\[
+\big|I_\omega(X:F\,|\,U)-I_{\omega'}(X:F\,|\,U)\big|\le4\delta\min\big(|X|\log q,\ \log D\big)+4\log2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We have $I(X:F|U)=S(X|U)-S(X|UF)=S(F|U)-S(F|UX)$. By the Alicki--Fannes--Winter bound~\cite[Lemma~2]{AFW16}, each
+conditional entropy with first system $Z$ moves by at most $2\delta\log\dim Z+(1+\delta)h\big(\delta/(1+\delta)\big)$, and the
+second term is $\le2\log2$. Take $Z=X$ in the first expression and $Z=F$ in the second. Reduced states are no farther apart than
+$\omega,\omega'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:approx-restated}]
+We choose $\varepsilon_*$ with $(W+\Delta)\sqrt{\varepsilon_*}\le\Delta/8$, and we apply (I1) with $\gamma_0=\Delta/2$ and $\kappa_0=2W+\Delta$ to get
+$\ell_*$, $s_*$, and $C_{\rm ang}$. We treat small $R$ as before. We then build the checkerboard, the padding (by Lemma~\ref{lem:padding}, decoders pass to
+the padded system with the same fidelity), and the patches $N_X$ exactly as in the proof of Theorem~\ref{thm:exact-restated}.
+
+For each retained cell $X$, we take the operator $E_X$ of Lemma~\ref{lem:approx-pin} for a decoder of $N_X$, and we let $u_X$ be the ground state
+of $G_X=\widehat H\otimes I_F-I\otimes h^T+t(I-E_X)$ from Lemma~\ref{lem:approx-spectral}. Here
+$K=-I\otimes h^T+t(I-E_X)$ is supported on $(\widehat\Lambda\setminus N_X)\cup F$ with $\|K\|\le w+t\le\kappa_0$, so just as in
+\eqref{eq:chain-black} we get $I_{u_X}(X:F\,|\,U_X)\le I_{u_X}(X:Y_X)\le C_{\rm ang}$ from (I1). By Lemmas~\ref{lem:approx-spectral}
+and~\ref{lem:cmi-transfer}, we then have
+\[
+I_\Psi(X:F\,|\,U_X)\le C_{\rm ang}+4\log2+4\delta\min(4\ell^2\log q,\log D),\qquad\delta=4t\sqrt\varepsilon/\Delta .
+\]
+Even though each cell uses its own pin and its own state $u_X$, we apply the chain rule \eqref{eq:chain-black} to the single state
+$\Psi$. When we sum over cells and apply \eqref{eq:purity-identity}, we find
+\[
+2\log D\le N_{\rm cell}\big[C_{\rm ang}+4\log2+4\delta\min(4\ell^2\log q,\log D)\big]+2|T|\log q .
+\]
+Since $N_{\rm cell}\le4(2c_*)^2M$, $|T|\le4N_{\rm cell}(2s_*+1)^2$, and $\ell\le R$, we arrive at \eqref{eq:approx-main}. If $\varepsilon\le R^{-4}$,
+then $\sqrt\varepsilon R^2\le1$, and if $C\sqrt\varepsilon M\le\frac12$, then we can absorb the term $C M\sqrt\varepsilon\log D\le\frac12\log D$ into the left-hand side.
+\end{proof}
+
+\begin{remark}[Uniform recovery of pure states]\label{rem:pure-state-recovery}
+Suppose that one decoder per square recovers \emph{every} pure code state with overlap fidelity $\ge1-\eta$. Since the average pure-state fidelity
+of a channel on $\mathbb{C}^D$ equals $(D F_e+1)/(D+1)$~\cite{Nie02}, we have $F_e\ge1-\tfrac{D+1}{D}\eta\ge1-2\eta$, so we can apply
+Theorem~\ref{thm:approx-restated} with $\varepsilon=2\eta$. We note that this hypothesis assumes a single decoder acting on all code states,
+which is stronger than closeness of the individual marginals, since closeness of marginals alone controls $F_e$ only up to factors of $D$.
+\end{remark}
+
+\subsection{Sharpness and the Hamming-distance consequence}
+\label{subsec:sharpness}
+
+\begin{proposition}\label{prop:sharpness}
+The geometric exponent in Theorem~\ref{thm:exact-storage} is sharp,
+even for commuting projectors of graph range two and norm one.
+For arbitrary admissible Hamiltonians with gap $\Delta > 0$ above an exact $D$-dimensional ground space, a quantum
+code of integer Hamming distance at least $d \ge 1$ satisfies
+$(\log_2 D)\,d\le C' L^2$ for a constant $C' = C'(q,\rho,J,\Delta) < \infty$.
+\end{proposition}
+
+We get the Hamming-distance bound directly from Theorem~\ref{thm:exact-storage} when we inscribe squares of side $R=\lfloor\sqrt{d-1}\rfloor$, which contain fewer than $d$ sites and satisfy $R^2 \ge d/8$. For sharpness, we pack $\lfloor L/(2R+3)\rfloor^2$ independent planar surface-code patches of $2(R+1)^2$ qubits each to get $\log D \ge (\log 2/100)(L/R)^2$, as we verify in full in Appendix~\ref{subsec:proof-sharpness}.
+
+\section{Every ground state obeys an area law: proof of Theorem~\ref{thm:all-states-area}}
+\label{sec:area-law}\label{sec:allstates}
+
+Throughout this section, we let $P$ be the spectral projection of $H$ onto $[0,w]$ with $m=\operatorname{rank}P\le g$, where all remaining eigenvalues are
+$\ge w+\Delta$ and $w\le c_g\Delta$ for a constant $c_g>0$ depending only on $g$ that we fix in \eqref{eq:choose-constants} below. We assume no
+correctability, frustration-freeness, or local gap.
+
+\begin{theorem}[$=$ Theorem~\ref{thm:all-states-area}]\label{thm:allstates-restated}
+There is $C<\infty$, depending only on $(q,\rho,J,\Delta,g)$, such that $S_v(A)\le C\,|\partial_\Lambda A|$ for every unit vector
+$v\in\operatorname{Im}P$ and every $A\subseteq\Lambda$.
+\end{theorem}
+
+On the open grid, we pad as in Lemma~\ref{lem:padding} with field $w+\Delta$ to a square $\widehat\Lambda$ large enough to hold all
+enlargements below. We keep the same $m$, the same gap lower bound~$\Delta$, and every entropy of a subset of~$\Lambda$, and we keep writing $\Lambda,H,P$.
+
+Our proof has four parts. In Section~\ref{subsec:filtered} we bound how many regions have band compressions that fail to almost commute. In Section~\ref{subsec:pins-all} we use compactness and Uhlmann's theorem to build exterior pins on every remaining good region. In Sections~\ref{subsec:pinned-all}--\ref{subsec:local-AL} we pull the pinned ground states back into $\operatorname{Im} P$ by quasi-adiabatic transport, so we get a frame for entropy concavity. In Section~\ref{subsec:assembly} we refine the bad boxes dyadically to assemble the global area law.
+
+\subsection{Filtered compressions and their cross-commutators}\label{subsec:filtered}
+
+We fix an even function $f\in L^1(\mathbb{R})$ whose Fourier transform $\hat f(\omega)=\int f(\tau)e^{i\omega\tau}d\tau$ satisfies
+$\hat f=1$ on $[-\Delta/4,\Delta/4]$ and $\hat f=0$ outside $(-\Delta/2,\Delta/2)$, with
+$|f(\tau)|\le C_fe^{-c_f|\tau|^{1/2}}$. To see that such a function exists, we take an even bump function $\varphi\ge0$ of Gevrey class~$2$ supported in $[-\Delta/8,\Delta/8]$ with $\int\varphi=1$ (for instance $\varphi(\omega)\propto\exp\bigl(-1/(1-(8\omega/\Delta)^2)\bigr)$ on that interval), and we set $\hat f:=\varphi*\mathbf{1}_{[-3\Delta/8,\,3\Delta/8]}$, which has the required plateau and support; up to a constant factor, $f$ is then the product of a bounded sinc factor with the inverse Fourier transform of~$\varphi$, which is bounded by $Ce^{-c|\tau|^{1/2}}$.
+For an operator $O$, we define $\widetilde O=\int f(\tau)e^{iH\tau}Oe^{-iH\tau}d\tau=\sum_{E,E'}\hat f(E-E')\,\Pi_EO\Pi_{E'}$, where the
+$\Pi_E$ are the spectral projections of $H$. Since energy differences inside the band are $\le w\le\Delta/4$ while differences between the band
+and its complement are $\ge\Delta$, we have
+\begin{equation}\label{eq:filter-properties}
+P\widetilde OP=POP,\qquad P\widetilde O(I-P)=(I-P)\widetilde OP=0 .
+\end{equation}
+
+\begin{lemma}[Cross-commutation]\label{lem:cross}
+There are $C_1,c_1>0$, depending on $(q,\rho,J,\Delta)$, such that for $D_1,D_2\subseteq\Lambda$ with
+$\operatorname{dist}(D_1,D_2)\ge r$ and contractions $O_k$ on $D_k$,
+\[
+\|[PO_1P,PO_2P]\|\le C_1\min(|D_1|,|D_2|)\,e^{-c_1r^{1/2}} .
+\]
+\end{lemma}
+
+In Appendix~\ref{subsec:proof-sec5-aux}, we deduce this bound from $[PO_1P, PO_2P] = P[\widetilde O_1, O_2]P$ by integrating~\cite[Lemma~4.1]{AL26} against $|f|$.
+
+For $Z\subseteq\Lambda$, we set $\mathcal{K}(Z)=\{POP:\ O=O^*\in\mathcal{B}(\mathcal{H}_Z),\ \|O\|\le1\}$, a set of Hermitian contractions on
+$\operatorname{Im}P\cong\mathbb{C}^m$. We call $Z$ \emph{$\delta$-bad} if $\|[K,K']\|>\delta$ for some $K,K'\in\mathcal{K}(Z)$, and we say that $\mathcal{K}(Z)$ is \emph{$\delta$-commuting} if $Z$ is not $\delta$-bad (so $\|[K,K']\|\le\delta$ for all $K,K'\in\mathcal{K}(Z)$).
+
+\begin{lemma}[Packing]\label{lem:packing}
+Let $0<\delta\le1$ and $N_0=(1+16/\delta)^{2g^2}$. If $Z_1,\dots,Z_N$ are $\delta$-bad, pairwise at distance $\ge r$, and
+$C_1\max_k|Z_k|e^{-c_1r^{1/2}}\le\delta/4$, then $N\le N_0$.
+\end{lemma}
+
+\begin{proof}
+We take a $\delta/8$-net $\mathcal N$ for the operator-norm unit ball of Hermitian $m\times m$ matrices with
+$|\mathcal N|\le(1+16/\delta)^{m^2}$, and we choose witnesses $K_k,K'_k\in\mathcal{K}(Z_k)$ satisfying $\|[K_k,K'_k]\|>\delta$. If $N>|\mathcal N|^2$, then we find two
+indices $k\neq l$ with $\|K_k-K_l\|\le\delta/4$ and $\|K'_k-K'_l\|\le\delta/4$, so that
+$\|[K_k,K'_l]\|\ge\|[K_k,K'_k]\|-2\|K'_k-K'_l\|>\delta/2$. When we apply Lemma~\ref{lem:cross} to $Z_k$ and $Z_l$, however, we get
+$\|[K_k,K'_l]\|\le\delta/4$, which is a contradiction.
+\end{proof}
+
+\subsection{Near-diagonal bases and exterior pins}\label{subsec:pins-all}
+
+\begin{lemma}[Almost commuting compressions are almost diagonal]\label{lem:near-diag}
+For every $\eta>0$ and $g$ there is $\delta_1=\delta_1(\eta,g)>0$ with the following property. If $m\le g$ and
+$\mathcal{K}\subseteq\{K=K^*\in M_m:\|K\|\le1\}$ satisfies $\|[K,K']\|\le\delta_1$ for all $K,K'\in\mathcal{K}$, then there is an orthonormal
+basis $(v_i)$ of $\mathbb{C}^m$ with $|\langle v_i|K|v_j\rangle|\le\eta$ for all $K\in\mathcal{K}$ and $i\neq j$.
+\end{lemma}
+
+\begin{proof}
+We fix $m$ and suppose that the claim fails for some $\eta$. Then we have closed sets $\mathcal{K}_k$ with
+$\sup\|[K,K']\|\le1/k$ and no good basis. In the Hausdorff metric, the nonempty closed subsets of the compact unit ball form a compact space. We pass to a subsequence converging to a limit $\mathcal{K}_\infty$, whose elements commute pairwise by continuity of the commutator. The commuting family $\mathcal{K}_\infty$ of Hermitian matrices has a common eigenbasis $(v_i)$. By Hausdorff convergence, for large $k$ every $K\in\mathcal{K}_k$ lies within $\eta/2$ of some matrix in $\mathcal{K}_\infty$, whose off-diagonal entries in $(v_i)$ vanish. That contradicts our choice of $\mathcal{K}_k$, and we finish by taking the minimum over $m\le g$.
+\end{proof}
+
+Since the off-diagonal matrix elements on~$Z$ are small, we see from Uhlmann's theorem that the reduced states of $(v_i)$ on $\Lambda\setminus Z$ are nearly orthogonal, so we can construct exterior projections that separate each~$v_i$ from the remaining basis vectors.
+
+\begin{lemma}[Exterior pins]\label{lem:pins-all}
+Let $Z\subseteq\Lambda$ be such that $\mathcal{K}(Z)$ is $\delta_1(\eta,g)$-commuting, and let $(v_i)_{i\le m}$ be the basis of
+$\operatorname{Im}P$ from Lemma~\ref{lem:near-diag}. Put $\kappa=2m^2\eta$. There are orthogonal projections $E_i$ on
+$\mathcal{H}_{\Lambda\setminus Z}$ with $\langle v_i|E_i|v_i\rangle\ge1-\kappa$ and $\langle v_j|E_i|v_j\rangle\le\kappa$ for $j\neq i$. Consequently
+$\|PE_iP-|v_i\rangle\langle v_i|\|\le\theta:=m\sqrt\kappa$.
+\end{lemma}
+
+See Appendix~\ref{subsec:proof-pins-all} for the Uhlmann purification and Powers--St\o rmer verification.
+
+\subsection{Pinned ground states and transport back to the band}\label{subsec:pinned-all}
+
+We fix $\tau_0\in(0,1/4]$, set $t=\tau_0\Delta$, and assume $\kappa+2\theta\le1/4$ and $w\le t/4$. We write $H_i=H-tE_i$ and
+$H(\lambda)=H-\lambda E_i$ for $\lambda\in[0,t]$.
+
+\begin{lemma}\label{lem:pinned-spectrum}
+(a) $H_i$ has a unique ground state $u_i$, with gap $\ge t/2$. Choosing the phase so that $\langle u_i|v_i\rangle\ge0$,
+$\|u_i-v_i\|\le2\sqrt2\,(w/t+\sqrt\kappa)$.
+(b) For every $\lambda\in[0,t]$, the lowest $m$ eigenvalues of $H(\lambda)$ lie in $[-\lambda,w]$, and the others are $\ge w+\tfrac34\Delta$.
+\end{lemma}
+
+We get part~(b) from Weyl's inequality, and we prove part~(a) in Appendix~\ref{subsec:proof-sec5-aux} from the Courant--Fischer principle and the variance bound for~$E_i$.
+
+By Lemma~\ref{lem:pinned-spectrum}(b), the band projection $P(\lambda)$ of $H(\lambda)$ stays separated from the rest of the spectrum by
+$\gamma=\tfrac34\Delta$, uniformly in $\lambda\in[0,t]$. Following~\cite{BMNS12}, we let $f_\gamma(\tau) = \gamma f_1(\gamma\tau)$ be the rescaled even function of~\cite[Lemma~4.2]{AL26} with $p=1$ and frequency cutoff $\delta = \gamma$, so that $\hat f_\gamma(0)=1$, $\operatorname{supp}(\hat f_\gamma)\subseteq[-\gamma,\gamma]$, and $|f_\gamma(\tau)|\le C\gamma e^{-c(\gamma|\tau|)^{1/2}}$ with universal constants $C,c>0$. We then define the real odd weight function $W_\gamma(\tau) := -\int_\tau^\infty f_\gamma(\xi)\,d\xi$ for $\tau>0$, $W_\gamma(0) := 0$, and $W_\gamma(\tau) := -W_\gamma(-\tau)$ for $\tau<0$. Since its distributional derivative is $W'_\gamma = f_\gamma - \delta_0$, we have $\|W_\gamma\|_1\le C_W/\gamma$ and $|W_\gamma(\tau)|\le C_W e^{-c_W(\gamma|\tau|)^{1/2}}$, and when we integrate by parts we get $\int_{\mathbb{R}} W_\gamma(\tau) e^{i\omega\tau}\,d\tau = \frac{i}{\omega}(\hat f_\gamma(\omega)-1) = -i/\omega$ for all $|\omega|\ge\gamma$. The Hermitian generator
+\[
+\mathcal{D}(\lambda) := \int_{\mathbb{R}} W_\gamma(\tau)\, e^{iH(\lambda)\tau} H'(\lambda) e^{-iH(\lambda)\tau}\,d\tau
+\]
+(where $H'(\lambda) = -E_i$) satisfies $P'(\lambda) = -i[\mathcal{D}(\lambda), P(\lambda)]$; hence the unitary flow $\mathcal{U}(\lambda)$ solving $\mathcal{U}'(\lambda) = -i\mathcal{D}(\lambda)\mathcal{U}(\lambda)$, $\mathcal{U}(0)=I$, satisfies $P(\lambda) = \mathcal{U}(\lambda) P \mathcal{U}(\lambda)^*$. (These sign conventions differ from those of~\cite[(2.4) and~(2.6)]{BMNS12}, namely $-iU'=DU$ and $P'=i[D,P]$, by the replacement $\mathcal{D}\mapsto-\mathcal{D}$.) Put $w_i = \mathcal{U}(t)^* u_i \in \operatorname{Im}P$.
+
+\begin{lemma}[Transport is global-small and local-invisible]\label{lem:transport}
+Suppose $E_i$ is supported at distance $\ge20s$ from a set $B$ with $|B|\le4s^2$. Then
+(i) $\|w_i-u_i\|\le\tfrac43C_W\tau_0$; and
+(ii) $\tfrac12\|\rho^{w_i}_B-\rho^{u_i}_B\|_1\le C_2e^{-c_2s^{1/2}}$. Consequently $|S_{w_i}(A')-S_{u_i}(A')|\le C_3$ for all $A'\subseteq B$.
+\end{lemma}
+
+In Appendix~\ref{subsec:proof-transport}, we prove part~(i) by integrating $\|\mathcal{D}(\lambda)\|\le \|W_\gamma\|_1\|E_i\|$ and part~(ii) by combining Duhamel's formula with~\cite[Lemma~4.1]{AL26} and~\cite[Lemma~2]{AFW16}.
+
+\begin{lemma}[Frame]\label{lem:frame}
+If $\|w_i-v_i\|\le1/(4\sqrt m)$ for all $i$, then for every unit $v\in\operatorname{Im}P$ and every $A\subseteq\Lambda$,
+\[
+S_v(A)\le2m\Big(\log m+\max_iS_{w_i}(A)\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+We set $\mathcal W=\sum_i|w_i\rangle\langle v_i|$ on $\operatorname{Im}P$, so that $\|\mathcal W-I\|\le(\sum_i\|w_i-v_i\|^2)^{1/2}\le1/4$ and hence
+$\sum_i|w_i\rangle\langle w_i|=\mathcal W\mathcal W^*\ge\tfrac9{16}P$. It follows that $\rho:=\frac1m\sum_i|w_i\rangle\langle w_i|\ge\frac1{2m}|v\rangle\langle v|$, so we can write
+$\rho=\frac1{2m}|v\rangle\langle v|+(1-\frac1{2m})\sigma$ for some state $\sigma$. When we take the marginal on $A$ and apply concavity of entropy, we get
+$S(\rho_A)\ge\frac1{2m}S_v(A)$, while by the mixing bound we have $S(\rho_A)\le\log m+\frac1m\sum_iS_{w_i}(A)$.
+\end{proof}
+
+We now fix the constants, in this order:
+\begin{equation}\label{eq:choose-constants}
+\begin{gathered}
+\tau_0=\min\Big(\tfrac14,\tfrac{3}{64\,C_W\sqrt g}\Big),\qquad c_g=\tfrac{\tau_0}{64\sqrt g},\\
+\sqrt\kappa\le\tfrac{1}{64\sqrt g},\quad \kappa+2g\sqrt\kappa\le\tfrac14,\qquad
+\eta=\tfrac{\kappa}{2g^2},\qquad \delta_1=\delta_1(\eta,g).
+\end{gathered}
+\end{equation}
+Under $w\le c_g\Delta$, we have $w/t\le1/(64\sqrt g)$, and from Lemmas~\ref{lem:pinned-spectrum} and~\ref{lem:transport}(i) we then get
+$\|w_i-v_i\|\le\frac{1}{16\sqrt g}+\frac{4\sqrt2}{64\sqrt g}<\frac{1}{4\sqrt m}$, which meets the hypothesis of Lemma~\ref{lem:frame}.
+
+\subsection{The local area law for a pinned ground state}\label{subsec:local-AL}
+
+For the local step, we use Corollary~\ref{cor:local-area} of Section~\ref{sec:swap-angular} under the chart convention recalled in (I1).
+Here the gap entering the chart constants is $\gamma_0=t/2=\tau_0\Delta/2$, so we take $C_{\rm patch}=C_{\rm patch}(q,\rho,\max(J,2\Delta),\tau_0\Delta/2)$, where $\max(J,2\Delta)\ge\max(J,w+\Delta)$ bounds the interaction strength after padding (Lemma~\ref{lem:padding}).
+There is no circularity, since $\tau_0$ in \eqref{eq:choose-constants} depends only on $g$ and the universal constant $C_W$. Whenever $\omega$ is
+the unique ground state of a Hamiltonian that is ordinary and local on a chart of radius $C_{\rm patch}\ell'$ about the center of a
+box of side $\le\ell'$, with a bounded nonlocal term outside the chart and a uniform gap, we therefore have
+\begin{equation}\label{eq:local-area}
+S_\omega(A')\le C_{\rm loc}\,|\partial_{\mathbb{Z}^2}A'|\qquad\text{for every subset $A'$ of the box,}
+\end{equation}
+where the perimeter counts edges of the ambient planar lattice, including edges into the padding. No use of~\cite[\S\S10--11]{AL26} is needed.
+
+\begin{corollary}[Good boxes]\label{cor:good-box}
+Let $B$ be a rectangle with sides $\le2s$ and center $c_B$, and let $B^+$ be the closed sup-norm ball of radius $2C_{\rm patch}s$ about
+$c_B$. Assume $B^+$ is a planar chart, $\mathcal{K}(B^+)$ is $\delta_1$-commuting, and $s\ge s_{\min}$. Then for every unit
+$v\in\operatorname{Im}P$ and every $A'\subseteq B$,
+$S_v(A')\le C_4\,|\partial_{\mathbb{Z}^2}A'|$.
+\end{corollary}
+
+\begin{proof}
+Applying Lemma~\ref{lem:pins-all} with $Z=B^+$, we find pins $E_i$ supported outside $B^+$, which lie at distance
+$\ge2C_{\rm patch}s-2s\ge20s$ from $B$ since $C_{\rm patch}\ge1000$. By Lemma~\ref{lem:pinned-spectrum}, $u_i$ is the unique ground state of $H-tE_i$ with gap
+$\ge t/2=\tau_0\Delta/2$, while the nonlocal term $-tE_i$ has norm $\le t$ and lies outside the chart $B^+$ of radius $C_{\rm patch}\cdot(2s)$.
+From \eqref{eq:local-area} with $\ell'=2s$, we therefore have $S_{u_i}(A')\le C_{\rm loc}|\partial_{\mathbb{Z}^2}A'|$. We transfer this bound to $w_i$ up to $C_3$ by Lemma~\ref{lem:transport} (where $|B|\le4s^2$), and then to $v$ by Lemma~\ref{lem:frame} and \eqref{eq:choose-constants}. Since
+$|\partial_{\mathbb{Z}^2}A'|\ge1$ for nonempty $A'$, we absorb the additive constants into~$C_4$.
+\end{proof}
+
+\subsection{Assembly}\label{subsec:assembly}
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig3_dyadic_refinement.pdf}
+\caption{Dyadic bad-box refinement around an arbitrary subset $A \subseteq \Lambda$ (Section~\ref{subsec:assembly}). Good boxes obey Corollary~\ref{cor:good-box}, while Lemma~\ref{lem:packing} caps the number of $\delta_1$-bad boxes at $N_1 = K_0 N_0$ per scale, ensuring that all newly created internal edges contribute $O(|\partial_\Lambda A|)$.}
+\label{fig:dyadic-refinement}
+\end{figure}
+
+Throughout this subsection, $\Lambda$ again denotes the original $L\times L$ lattice (open grid or periodic torus), and $\widehat\Lambda$ denotes the padded square on the open grid.
+
+\begin{lemma}[Elementary isoperimetry and padding edges]\label{lem:isoperimetry}
+Let $A\subseteq\Lambda$ with $|A|\le|\Lambda|/2$, and put $b=|\partial_\Lambda A|$. Then $|A|\le2b^2$. On the open grid, at most $12b$ edges join
+$A$ to $\mathbb{Z}^2\setminus\Lambda$.
+\end{lemma}
+
+This row-and-column counting lemma is proved in Appendix~\ref{subsec:proof-isoperimetry}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:allstates-restated}]
+We set $b=|\partial_\Lambda A|$. If $b=0$, then $A\in\{\emptyset,\Lambda\}$ and $S_v(A)=0$. By purity of $v$, we may replace $A$ by
+$\Lambda\setminus A$ and assume $|A|\le|\Lambda|/2$, which gives $|A|\le2b^2$ by Lemma~\ref{lem:isoperimetry}. We put $c_\#=8\lceil C_{\rm patch}\rceil$
+and choose a power of two $s_{\min}$ large enough for Corollary~\ref{cor:good-box} and for
+$C_1(4C_{\rm patch}s+1)^2e^{-c_1s^{1/2}}\le\delta_1/4$ whenever $s\ge s_{\min}$. If $b\le s_{\min}$ or $L<c_\#s_{\min}$, then since $b\ge1$ we have
+$S_v(A)\le|A|\log q\le\max(2s_{\min}^2,\,c_\#^2s_{\min}^2)\log q\cdot b$.
+
+\emph{Initial grid.} Otherwise we take $s_0$ to be the largest power of two with $s_0\le\min(b,L/c_\#)$. On the torus, we partition each coordinate
+into $\lfloor L/s_0\rfloor$ near-equal cyclic intervals of lengths in $[s_0,2s_0]$ and consider its $L$ cyclic translates; on the open grid,
+we take the intervals $[j+ks_0,\,j+(k+1)s_0)$ of $\mathbb{Z}$ for an offset $j\in\{0,\dots,s_0-1\}$ and intersect with $\Lambda$ only at the end.
+In both cases, a fixed edge crosses an interval boundary in at most a fraction $1/s_0$ of the translates, and $A$ contains at most $2|A|$
+edges, so we find a translate with at most $2|A|/s_0$ grid edges having both endpoints in $A$. If $s_0\ge b/2$, this count is $\le8b$, and otherwise we have
+$s_0\ge L/(2c_\#)$ and $b>L/c_\#$, so $2|A|/s_0\le L^2\cdot4c_\#/L\le4c_\#^2b$. On the open grid, we pad $\Lambda$ by $4\lceil C_{\rm patch}\rceil s_0$ using Lemma~\ref{lem:padding} (with field $w+\Delta$) so that every $B^+$ below is a chart inside $\widehat\Lambda$.
+
+\emph{Refinement.} We pass through the dyadic scales $s=s_0,s_0/2,\dots,s_{\min}$ (Figure~\ref{fig:dyadic-refinement}), where the pieces of scale $s$ are the cells of the dyadic
+refinement of the underlying unclipped product partition intersected with $\Lambda$. Every piece is a rectangle with sides $\le2s$: on the torus, the sides lie in $[s,2s]$ since bisecting a length in $[s,2s]$ yields lengths in $[s/2,s]$, while on the open grid the unclipped intervals have length exactly~$s$. We call a piece $B$ \emph{bad} if $\mathcal{K}(B^+)$ is not $\delta_1$-commuting; we bisect every bad piece at scale $s>s_{\min}$ in both coordinates, which adds $\le8s$ new internal edges, and we split bad pieces at scale $s_{\min}$ into single sites.
+
+We set $\kappa_c=\lceil4C_{\rm patch}\rceil+8$ and color the pieces of scale $s$ by their two grid indices modulo $\kappa_c$, using boundedly many
+extra colors for the cyclic remainder on the torus. Any two same-colored pieces are separated by at least $\kappa_c-1$ intervals of length
+$\ge s$ in some coordinate, except possibly two clipped end intervals, so they lie at distance $\ge(\kappa_c-3)s\ge(4C_{\rm patch}+1)s$ and their enlargements $B^+$ (which lie in their $2C_{\rm patch}s$-neighborhoods) lie at distance $\ge s$. By
+Lemma~\ref{lem:packing}, we have at most $N_1=K_0N_0$ bad pieces at each scale, where $K_0$ is the number of colors, so the total number of new internal
+edges is $\le\sum_s8N_1s+4N_1(2s_{\min})^2\le16N_1s_0+C\le Cb$.
+
+\emph{Summation.} The final pieces $\{B\}$ partition $\Lambda$, and each piece is either good or a single site. Using subadditivity and
+Corollary~\ref{cor:good-box} (where $S_v(A\cap\{x\})\le\log q\le\log q\,|\partial(A\cap\{x\})|$), we get
+\begin{align*}
+S_v(A)&\le\sum_BS_v(A\cap B)\le C_5\sum_B|\partial_{\mathbb{Z}^2}(A\cap B)|\\
+&\le C_5\big(b+12b+2\,\#\{\text{internal edges inside }A\}\big)\le Cb .
+\end{align*}
+Indeed, every edge of $\partial_{\mathbb{Z}^2}(A\cap B)$ falls into one of three classes. It is either an edge of $\partial_\Lambda A$, an edge into the padding (at most $12b$ in
+total by Lemma~\ref{lem:isoperimetry}, and none on the torus), or an internal edge joining $A\cap B$ to $A\setminus B$, which we count once from each side. On the torus, we still satisfy the chart condition since $2C_{\rm patch}\cdot2s+4\le4C_{\rm patch}s_0+4<L$, and every constant depends only on $(q,\rho,J,\Delta,g)$.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+We have settled two questions for general finite-range gapped two-dimensional spin Hamiltonians without commutativity. When every $R\times R$ square is correctable, we cap $\log D$ at the sharp rate $\Theta((L/R)^2)$, so macroscopic squares keep topological degeneracy $D = O(1)$ even for fixed-width bands with small constant decoding error. When a gapped ground space or a sufficiently narrow lowest band has bounded dimension, we prove an entanglement area law for every pure state in it.
+
+Where our proofs stop, we run into four natural questions, and on two of them we propose stronger conjectures.
+
+For the Hamming code distance~$d$, we got $(\log_2 D)\,d \le C' L^2$ in Theorem~\ref{thm:exact-storage}(2) solely by putting $R\times R$ squares of fewer than~$d$ sites into Theorem~\ref{thm:exact-storage}, while we ignored all non-square subsets of fewer than~$d$ sites. Bravyi, Poulin, and Terhal~\cite{BPT10} proved the stronger quadratic bound $(\log_2 D)\,d^2 \le C' L^2$ for commuting local projectors. Planar surface-code patches in Proposition~\ref{prop:sharpness} already reach $d = \Theta(R)$ with $(\log_2 D)\,d^2 = \Theta(L^2)$. Since local gapped phases in two dimensions cannot host higher-dimensional expander geometry, we expect that this quadratic distance scaling should hold without commutativity.
+
+\begin{conjecture}[Non-commuting two-dimensional storage--distance trade-off]\label{conj:bpt-noncommuting}
+Fix integers $q \ge 2$, $\rho \ge 1$, and real numbers $J > 0$, $\Delta > 0$. There exists a constant $C = C(q,\rho,J,\Delta) < \infty$ such that for every admissible Hamiltonian~\eqref{eq:intro-ham} on the $L\times L$ open square or periodic torus with spectral gap at least $\Delta$ above a $D$-dimensional ground space of quantum code distance at least~$d$,
+\[
+(\log_2 D)\,d^2 \le C L^2.
+\]
+\end{conjecture}
+
+Next, in Theorem~\ref{thm:all-states-area} we proved $S_\psi(A) \le C(q,\rho,J,\Delta,g)\,|\partial_\Lambda A|$, where our prefactor $C$ grows rapidly in~$g$ because of the bad-box count $N_0 = (1 + 16/\delta_1)^{2g^2}$ in Lemma~\ref{lem:packing} and the factor $2m$ in Lemma~\ref{lem:frame}. In one dimension, degenerate gapped ground spaces satisfy an area law where $m$ enters only as an additive $O(\log m)$ term. In two dimensions, independent surface-code patches and decoupled local defects also satisfy $S_\psi(A) \le C_0 |\partial_\Lambda A| + \log m$ with $C_0$ independent of~$m$. We believe the super-exponential dependence on~$g$ in Theorem~\ref{thm:all-states-area} comes only from our compactness and frame arguments.
+
+\begin{conjecture}[Uniform area-law prefactor with additive degeneracy offset]\label{conj:additive-degeneracy}
+Fix integers $q \ge 2$, $\rho \ge 1$, and real numbers $J > 0$, $\Delta > 0$. There exists a constant $C = C(q,\rho,J,\Delta) < \infty$, independent of both $L$ and the ground-space dimension~$m$, such that for every admissible Hamiltonian~\eqref{eq:intro-ham} on the $L\times L$ open square or periodic torus with spectral gap at least $\Delta$ above an exact $m$-dimensional ground space $\operatorname{Im} P$, every unit vector $\psi \in \operatorname{Im} P$ and every subset $A \subseteq \Lambda$ satisfy
+\[
+S_\psi(A) \le C\,\bigl(|\partial_\Lambda A| + \log m\bigr).
+\]
+\end{conjecture}
+
+Turning to band width, in Theorem~\ref{thm:approx-storage} we handled any fixed width~$W$ by subtracting $I \otimes h^T$. In Theorem~\ref{thm:all-states-area}, by contrast, we needed $w \le w_0(q,\rho,J,\Delta,g)$ so that our filter in Section~\ref{subsec:filtered} separates intra-band energies from the gap and the pinned states of Lemma~\ref{lem:pinned-spectrum} stay close to the basis in Lemma~\ref{lem:frame}. We do not know whether we truly need small band width for arbitrary pure superpositions across a wide isolated band: a superposition of eigenstates split by energy $W \gg \Delta$ has large energy variance, so it need not stay close to one pinned ground state under a weak exterior pin of strength $t \le \Delta/4$.
+
+\begin{openquestion}[Arbitrary fixed band width in the all-states area law]\label{oq:band-width}
+Does Theorem~\ref{thm:all-states-area} remain valid when the small-width hypothesis $w \le w_0(q,\rho,J,\Delta,g)$ is replaced by an arbitrary fixed band-width bound $w \le W$, with the area-law constant allowed to depend on $(q,\rho,J,\Delta,g,W)$?
+\end{openquestion}
+
+Finally, our factor $\sqrt{\varepsilon}$ in Theorem~\ref{thm:approx-storage} comes from the pure-state trace-distance bound of Lemma~\ref{lem:approx-spectral}, which puts our sharp-bound threshold at $\varepsilon \le c_1 R^{-4}$ when $R \ll L$.
+
+\begin{openquestion}[Sharper infidelity scaling under approximate decoding]\label{oq:infidelity-scaling}
+Can the square-root infidelity factor $\sqrt{\varepsilon}$ in Theorem~\ref{thm:approx-storage} be improved to $O(\varepsilon)$ or $O(\varepsilon\log(1/\varepsilon))$, relaxing the sharp-bound infidelity threshold from $\varepsilon \le c_1 R^{-4}$ toward $\varepsilon \le c_1 R^{-2}$?
+\end{openquestion}
+
+We leave the extension of the local-bath collar and angular-decoupling methods above two spatial dimensions open until gap-based area laws become available in higher dimensions.
+
+\appendix
+
+\section{Proofs of the local collar theorems}\label{app:collar}
+
+In this appendix, we prove Theorems~\ref{thm:local-collar-exact} and~\ref{thm:local-collar-bath} in the notation of Section~\ref{subsec:patch-setup}.
+
+\subsection{A shared local-scanner reduction}\label{subsec:local-scanner}
+
+To avoid duplicating the replica and scanner verification across Theorems~\ref{thm:local-collar-exact} and~\ref{thm:local-collar-bath}, we isolate the exact hypotheses under which~\cite[Sections~3 and~5--9]{AL26} yield a sublinear collar bound inside $\Omega_{3s}$.
+
+\begin{lemma}[Local safe-box bootstrap and collar scan]\label{lem:local-scanner}
+Fix $(q,\rho,J_1,\Delta_1)$ with $\Delta_1 \ge \Delta_0/2$, let $M_2, M_1, M_0$ be as in~\eqref{eq:chart-constants}, and let $C_0$ be a fixed sufficiently large cardinality constant accommodating~\cite[Lemma~9.4]{AL26}. Let $\mathcal{H} = \mathcal{H}_{\Omega_{M_1 s}} \otimes \mathcal{H}_{\mathrm{ext}}$ be a finite-dimensional tensor product (where $\mathcal{H}_{\mathrm{ext}}$ may include both physical sites outside $\Omega_{M_1 s}$ and an arbitrary finite-dimensional reference~$\mathcal{H}_F$; the larger square $\Omega_{\mathrm{patch}} = \Omega_{M_0 s}$ serves solely as an ambient geometric clearance marker, while all actual scan sets lie well inside $\Omega_{M_1 s}$). Suppose a Hermitian operator $H_{\mathrm{base}}$ on $\mathcal{H}$ has a unique normalized ground vector~$\omega$ with spectral gap at least~$\Delta_1$, and satisfies:
+\begin{enumerate}
+\item \emph{(Patch locality of $H_{\mathrm{base}}$)} $H_{\mathrm{base}} = \sum_{i \in I_{\mathrm{in}}} h_i \otimes I_{\mathrm{ext}} + H_{\mathrm{rem}}$, where $I_{\mathrm{in}}$ indexes all original physical supports $X_i \subseteq \Omega_{M_1 s}$ with $\|h_i\| \le J_1$ and $\operatorname{diam}(X_i) \le \rho$, while $H_{\mathrm{rem}}$ is a finite sum of Hermitian terms of norm at most~$J_1$ whose supports are all disjoint from $\Omega_{(M_1 - 1)s}$.
+\item \emph{(Uniform local positive truncations)} There exist fixed constants $g_F > 0$ and $C_1, u_0 \ge 2$ depending only on $(q,\rho,J_1,\Delta_1)$ such that for every integer $u$ with $u_0 \le u \le s^2$ and every nonempty set $S_0 \subseteq \Omega_{\frac{1}{2} M_2 s}$ with $|S_0| \le C_0 u^2$, there exists a finite sum of positive contractions $\tilde{H} = \sum_{a} \tilde{h}_a$ on $\mathcal{H}$ ($0 \le \tilde{h}_a \le I$) with:
+\begin{itemize}
+\item unique normalized ground vector $\tilde{\omega}$, spectral gap $\tilde{g} \ge g_F/2$, ground energy $\tilde{E}_0 \in [0,\epsilon_u]$ for $\epsilon_u := \min\{u^{-1000}, g_F/4\}$, and trace distance
+$\tfrac{1}{2}\||\tilde{\omega}\rangle\langle\tilde{\omega}| - |\omega\rangle\langle\omega|\|_1 \le \sqrt{2\epsilon_u/g_F}$;
+\item every term $\tilde{h}_a$ whose designated support meets $S_0$ has support equal to a physical graph ball $N_{r_0}(a_i) \subseteq \Omega_{M_2 s}$ of radius $r_0 = \lceil C_1 (\log u)^2 \rceil$ around an anchor $a_i \in \Omega_{M_2 s}$ (with at most $\mu_\rho$ labels per anchor, where $\mu_\rho$ bounds the number of interaction supports of diameter at most $\rho$ sharing a given anchor); all other terms are supported strictly outside $S_0$ (and may act on $\mathcal{H}_{\mathrm{ext}}$).
+\end{itemize}
+\end{enumerate}
+Then there exist constants $C, u_* > 0$ depending only on $(q,\rho,J_1,\Delta_1,C_0)$ (independent of $s, L$, and $\dim\mathcal{H}_{\mathrm{ext}}$) such that for every template $T \subset \mathbb{Z}^2$ with parameters $(u, s_0)$ satisfying $u_* \le u \le s^2$, $L_u := \lfloor u^{1 - 10^{-5}} \rfloor \le s_0$, $T_{L_u} \subseteq \Omega_{3s}$, and $\operatorname{dist}_\infty(T, \partial\Omega_{\mathrm{patch}}) > 4 D_0 s_0 + 2 L_u$,
+\begin{equation}\label{eq:local-scanner-bound}
+I_\omega\bigl(T : (\Omega_{M_1 s} \setminus T_{L_u}) \cup \mathcal{H}_{\mathrm{ext}}\bigr) \le C u^{1 - 10^{-5}}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We take $A := \Omega_{\mathrm{patch}}$ as the ambient cut (with crossing-edge endpoint set $Z := \partial\Omega_{\mathrm{patch}}$) and verify~\cite[Sections~3 and~5--9]{AL26} step by step on the finite tensor product $\mathcal{H}$.
+
+\emph{Step 1: Initial safe-box exponent on $\Omega^{(0)}$ (Section~3 of~\cite{AL26}).}
+We define shrinking concentric squares $\Omega^{(j)} := \Omega_{4\cdot 2^{K_{\mathrm{boot}}-j} s}$ for $j = 0,1,\dots,K_{\mathrm{boot}}$, so that $\Omega^{(0)} \subseteq \Omega_{\frac{1}{2}M_2 s} \subset \Omega_{(M_1-1)s}$ by~\eqref{eq:chart-constants} and $\Omega^{(K_{\mathrm{boot}})} = \Omega_{4s}$. For each $j$, we let $F_{\mathrm{box}}^{(j)}(r)$ be the supremum of $S_\omega(Q)$ over all safe integer rectangles $Q \subseteq \Omega^{(j)}$ of size at most~$r$, where safety means $\operatorname{dist}_\infty(Q, Z) > D_0 \operatorname{size}(Q)$. Since $D_0 > 2\rho+10$, safety restricts $F_{\mathrm{box}}^{(j)}$ to rectangles that are small compared with their distance to $\partial\Omega_{\mathrm{patch}}$, and we use this localized safe-box function in place of the global one of~\cite{AL26} throughout.
+We apply~\cite[Lemmas~3.1--3.2 and Proposition~3.3]{AL26} to $H_{\mathrm{base}}$ and $\omega$ on $\Omega^{(0)}$, noting that every interior child in~\cite[Proposition~3.3]{AL26} has its $C_{\mathrm{pad}}$-enlargement inside its safe parent rectangle $Q \subseteq \Omega^{(0)}$. By assumption~(1), every term of $H_{\mathrm{rem}}$ is supported strictly outside $\Omega_{(M_1-1)s}$ and is therefore disjoint from every cut and contour in~\cite[Lemmas~3.1--3.2]{AL26}. In~\cite[Lemma~3.1]{AL26}, which requires no lattice geometry, terms supported in $B^c$ stay invariant under conjugation by $\rho_B^{-u/2}$ and contribute zero to both the excitation energy and the cut parameter~$B$; likewise in~\cite[Lemma~3.2]{AL26}, every filter $L_j$ commutes with every term of $H_{\mathrm{rem}}$. From~\cite[Proposition~3.3]{AL26}, we therefore have $F_{\mathrm{box}}^{(0)}(r) \le C^{(0)} r^{1+e_0}$ for all $r \ge 1$.
+
+\emph{Step 2: Safe-box bootstrap across $\Omega^{(0)} \supset \dots \supset \Omega^{(K_{\mathrm{boot}})}$ (Propositions~9.1--9.5 of~\cite{AL26}).}
+We assume inductively that $F_{\mathrm{box}}^{(j)}(r) \le C^{(j)} r^{1+e_j}$ with $e_* < e_j \le e_0$, and we take any safe integer rectangle $T' \subseteq \Omega^{(j+1)}$ of maximal side length $a \ge 1$. Since $T' \subseteq \Omega_{4\cdot 2^{K_{\mathrm{boot}}-j-1} s}$, we have $a \le 8\cdot 2^{K_{\mathrm{boot}}-j-1} s + 1$. We set the scanner scale $u' := \lceil C_2 a \rceil$ as in~\cite[Proposition~9.5]{AL26}: we absorb bounded $a$ into $C^{(j+1)}$ by the volume bound $a^2\log q$, while for large $a$ we have $u' \le s^2$ once $s$ exceeds a fixed threshold (and we handle smaller $s$ by raising $u_*$, since $u_* \le u \le s^2$ implies $s \ge \sqrt{u_*}$). Above a fixed threshold, the scanner collar width $L' = \lfloor (u')^{1-\ell_{\mathrm{boot}}}\rfloor$ satisfies $L' = o(a) \le a/8$, so we have
+\[
+S_0' := T'_{L'} \subseteq \Omega_{6\cdot 2^{K_{\mathrm{boot}}-j-1} s} \subset \Omega^{(j)} \subseteq \Omega_{\frac{1}{2}M_2 s}, \qquad |S_0'| \le C_0 (u')^2.
+\]
+We apply assumption~(2) afresh to $(u', S_0')$ to get the truncated positive Hamiltonian $\tilde{H}$ and its ground state $\tilde{\omega}$. Since every dyadic covering square of the shell $T'_{L'} \setminus T'$ in~\cite[Lemma~9.4 and Proposition~9.5]{AL26} is \emph{contained in} $T'_{L'} \subset \Omega^{(j)}$, we get the exact shell entropy input of~\cite[(9.4)]{AL26} from $F_{\mathrm{box}}^{(j)}$. By assumption~(2), every term $\tilde{h}_a$ that crosses a cut $X \subseteq S_0'$ is a physical graph $r_0$-ball in $\Omega_{M_2 s}$, so we keep the exact marginal-tail budget~\cite[(4.19)--(4.20)]{AL26} as well as the scanner geometry, matched prefixes, and split probabilities of~\cite[Lemma~9.1 and Proposition~9.2]{AL26}, while every term $\tilde{h}_a$ supported outside $S_0'$ stays wholly inside the far part~$V$ at every band and every terminal leaf of the scanner. We check in four points that $\dim\mathcal{H}_{\mathrm{ext}}$ enters no surviving estimate, exponent, or scale threshold in~\cite[Sections~5--9]{AL26}, even though intermediate replica constants may depend on the whole finite system before dropping out as $k\to\infty$.
+(i) In~\cite[Lemma~3.1]{AL26}, every term supported wholly in~$V$ is invariant under conjugation on $V^c$, so we drop it from both the excitation energy and the cut parameter~$B$.
+(ii) In~\cite[Proposition~7.4, (7.21)--(7.22)]{AL26}, we need $\log(e\dim D_i) \le \ell$ only for terms that split at some terminal leaf ($J_i \neq \emptyset$); no support-dimension bound is assumed for terms unsplit at every leaf, all constants in~\cite[(7.21)--(7.22)]{AL26} are universal, and $\dim\mathcal{H}$ enters only the fixed-system remainder $\beta_k = O_{\mathrm{fixed}}(\log(k+1))$ and $o_k(1)$ as $k \to \infty$.
+(iii) In~\cite[Proposition~8.1]{AL26}, we take all replica limits $k \to \infty$ with the entire finite space $\mathcal{H}$ fixed, and the displayed constants depend only on universal constants and $(C_0,c_0)$ from~\cite[(8.5)]{AL26}.
+(iv) In~\cite[Proposition~9.2]{AL26}, the energy defect~\cite[(9.5)]{AL26} sums only over split terms (all physical $r_0$-balls in $\Omega_{M_2 s}$), so unsplit exterior terms contribute zero skew.
+When we transfer the resulting estimate on $S_{\tilde{\omega}}(T')$ back to $\omega$ by~\cite[Lemma~2.1]{AL26}, we charge only $\log\dim\mathcal{H}_{T'} \le a^2\log q$ and we get $F_{\mathrm{box}}^{(j+1)}(r) \le C^{(j+1)} r^{1+(1-\ell_{\mathrm{boot}})e_j}$. After $K_{\mathrm{boot}}$ steps, we therefore have $F_{\mathrm{box}}^{(K_{\mathrm{boot}})}(r) \le C_* r^{1+e_*}$ for every safe rectangle $Q \subseteq \Omega_{4s}$.
+
+\emph{Step 3: Final collar scan (Proposition~9.6 of~\cite{AL26}).}
+Now we let $T$ be any template with parameters $(u, s_0)$ that satisfies the hypotheses of the lemma, and we put $S_0 := T_{L_u} \subseteq \Omega_{3s} \subset \Omega_{\frac{1}{2}M_2 s}$. By~\cite[Lemma~9.4]{AL26}, we have $|S_0| \le C_0 u^2$, and every maximal dyadic square covering $T$ or $T_j \setminus T$ ($1 \le j \le L_u$) lies inside $T_{L_u} \subseteq \Omega_{3s} \subset \Omega_{4s}$ and is safe with respect to $Z = \partial\Omega_{\mathrm{patch}}$ since $\operatorname{dist}_\infty(T_j, Z) > 4D_0 s_0 - s_0 > D_0 s_0$. Thus $F_{\mathrm{box}}^{(K_{\mathrm{boot}})}$ provides~\cite[(9.4)]{AL26} with exponent $e = e_* = 2\cdot 10^{-6}$. We apply assumption~(2) afresh to $(u, S_0)$ to get $\tilde{H}$ and $\tilde{\omega}$, and we run~\cite[Propositions~9.2 and~9.6]{AL26} on~$\mathcal{H}$ with the same unsplit-term invariance and fixed-system replica limit as in Step~2, which yields $I_{\tilde{\omega}}(T : (\Omega_{M_1 s} \setminus S_0) \cup \mathcal{H}_{\mathrm{ext}}) \le C u^{1-10^{-5}}$. When we transfer back to~$\omega$ via~\cite[Lemma~2.1]{AL26}, we charge only $\log\dim\mathcal{H}_T \le |T|\log q = O(u^2)$ against trace distance $\sqrt{2\epsilon_u/g_F} = O(u^{-500})$, so we add at most $O(u^{-498})$ and prove~\eqref{eq:local-scanner-bound}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:local-collar-exact}}\label{subsec:local-exact}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-collar-exact}]
+We replace $(\Lambda, H, \Psi)$ by the padded system $(\widehat\Lambda, \widehat H, \widehat\Psi)$ from Section~\ref{subsec:patch-setup}, where the padding terms $\Delta(I - |0\rangle\langle 0|_x)$ vanish on $\widehat\Psi$ and satisfy scalar compression $c_x = 0$. Dropping hats, we assume $\Omega_{(M_0+2)s} \subseteq \Lambda$. We now check assumptions~(1) and~(2) of Lemma~\ref{lem:local-scanner} with $\mathcal{H}_{\mathrm{ext}} := \mathcal{H}_{\Lambda \setminus \Omega_{M_1 s}} \otimes \mathcal{H}_F$, $H_{\mathrm{base}} := H \otimes I_F + \Delta(I - E)$, $\omega := \Psi$, $J_1 = \max\{J,1,\Delta\}$, and $\Delta_1 = \Delta$.
+
+For assumption~(1), every interaction term $h_i$ not wholly contained in $\Omega_{M_1 s}$ is supported outside $\Omega_{(M_1-1)s}$ (for $s > \rho$), and $k_{\mathrm{pin}} := I - E$ is supported outside $\Omega_{M_0 s} \supset \Omega_{(M_1-1)s}$ with $\|\Delta k_{\mathrm{pin}}\| \le \Delta \le J_1$. Since $E$ commutes with $P \otimes I_F$ and $(P \otimes I_F) E (P \otimes I_F) = |\Psi\rangle\langle\Psi|$, we have
+\[
+k_{\mathrm{pin}} = (P\otimes I_F)(I-E)(P\otimes I_F) + ((I_\Lambda-P)\otimes I_F)(I-E)((I_\Lambda-P)\otimes I_F) \ge P\otimes I_F - |\Psi\rangle\langle\Psi|.
+\]
+Hence $H_{\mathrm{base}}\Psi = 0$ and $H_{\mathrm{base}} \ge \Delta(I - |\Psi\rangle\langle\Psi|)$.
+
+For assumption~(2), we apply~\cite[Lemma~4.2]{AL26} with $p = 1$ ($\alpha = 1/2$) and frequency cutoff $\delta = \Delta/2$. We get an even function $f \in L^1(\mathbb{R})$ with $|f(t)| \le C e^{-c|t|^{1/2}}$, $\int_{\mathbb{R}} f(t)\,dt = 1$, and Fourier transform $\chi$ supported in $[-\Delta/2,\Delta/2] \subset (-\Delta,\Delta)$ with $\chi(0)=1$. For each $i \in I$, we set
+\[
+M_i := \int_{\mathbb{R}} f(t)\, e^{itH} h_i e^{-itH}\,dt - c_i I_\Lambda.
+\]
+In an eigenbasis $\{|\varphi_\nu\rangle\}$ of~$H$ with eigenvalues $E_\nu$: for any $\psi \in \operatorname{Im}P$, if $E_\nu = 0$ then $\langle\varphi_\nu, M_i\psi\rangle = \chi(0)\langle\varphi_\nu, h_i\psi\rangle - c_i\langle\varphi_\nu,\psi\rangle = 0$ by $P h_i P = c_i P$; if $E_\nu \ge \Delta$ then $\chi(E_\nu) = 0$. Thus $M_i P = P M_i = 0$. Since $H = \sum_i h_i - E_{\mathrm{orig}} I_\Lambda$ has ground energy $0$, we have $\sum_i c_i = E_{\mathrm{orig}}$ and $\sum_i e^{itH}h_i e^{-itH} = H + E_{\mathrm{orig}} I_\Lambda$; the additive scalars cancel, so $\sum_i M_i = H$ and $\|M_i\| \le J_1(\|f\|_1 + 1)$ (accounting for open-grid padding terms of norm $\Delta \le J_1$). Putting $c_* := \max\{1, J_1(\|f\|_1 + 1)\}$ and $k_i := |M_i|/c_*$, we get $0 \le k_i \le I_\Lambda$, $k_i P = 0$, and $H_F^{\mathrm{phys}} := \sum_i k_i \ge c_*^{-1} H \ge (\Delta/c_*)(I_\Lambda - P)$. Because $H$ is an ordinary finite-range Hamiltonian on~$\Lambda$,~\cite[Lemma~4.1 and~(4.9)]{AL26} apply (on the torus, the graph-distance proof of~\cite[Lemma~4.1]{AL26} goes through with the same uniform ball-growth and interaction-count bounds) to give $\|k_i - E_{i,l}(k_i)\| \le C e^{-c l^{1/2}}$ for all $l \ge 0$.
+
+When we append the single unsplit projection $k_{\mathrm{pin}} = I - E$, we get $H_F := H_F^{\mathrm{phys}} \otimes I_F + k_{\mathrm{pin}}$ with $H_F\Psi = 0$ and $H_F \ge g_F(I - |\Psi\rangle\langle\Psi|)$, where $g_F := \min\{\Delta/c_*, 1\}$. Given any $S_0 \subseteq \Omega_{\frac{1}{2}M_2 s}$ with $|S_0| \le C_0 u^2$, we truncate each physical constraint $k_i$ to $\tilde{h}_i := E_{i,r_i}(k_i)$ with $r_i := \max\{r_0, \lfloor d_\Lambda(a_i, S_0)/2\rfloor\}$ and $r_0 = \lceil C_1 (\log u)^2\rceil$, while we leave $\tilde{h}_{\mathrm{pin}} := k_{\mathrm{pin}}$ untouched. Since $\tilde{h}_{\mathrm{pin}} - k_{\mathrm{pin}} = 0$, we have $\|\tilde{H} - H_F\| = \|\sum_i (\tilde{h}_i - k_i)\| \le \epsilon_u = \min\{u^{-1000}, g_F/4\}$ from the shell sum~\cite[(4.21)]{AL26}, independently of $|\Lambda|$ and $\dim\mathcal{H}_F$. Moreover, every $\tilde{h}_i$ that meets $S_0$ has $r_i = r_0$ and support $N_{r_0}(a_i) \subseteq \Omega_{M_2 s}$ once $s$ exceeds a fixed threshold so that $2r_0 < \frac{1}{2}M_2 s$, while $\tilde{h}_{\mathrm{pin}}$ is disjoint from~$S_0$. By Lemma~\ref{lem:local-scanner}, we conclude~\eqref{eq:exact-collar}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:local-collar-bath}}\label{subsec:local-bath}
+
+\begin{proof}[Proof of Theorem~\ref{thm:local-collar-bath}]
+We first compress the exterior energy to a polynomial cutoff in~$s$, then verify assumptions~(1)--(2) of Lemma~\ref{lem:local-scanner} for the compressed Hamiltonian, and finally transfer the collar bound back to~$\omega$.
+
+\emph{Step 1: Exterior spectral energy compression.}
+We replace $(\Lambda, H_{\mathrm{tot}}, \omega)$ by the padded system $(\widehat\Lambda, \widehat H_{\mathrm{tot}}, \widehat\omega)$ from Section~\ref{subsec:patch-setup} and drop hats, so that $\Omega_{(M_0+2)s} \subseteq \Lambda$ and the padding terms are absorbed into $H$ at interaction strength at most $J_1 = \max\{J,1,\Delta_0\}$. We set $\Omega_{\mathrm{cut}} := \Omega_{M_1 s} \subset \Omega_{\mathrm{patch}}$, decompose $\mathcal{H}_\Lambda \otimes \mathcal{H}_F = \mathcal{H}_{\mathrm{in}} \otimes \mathcal{H}_{\mathrm{out}}$ with $\mathcal{H}_{\mathrm{in}} := \mathcal{H}_{\Omega_{\mathrm{cut}}}$ and $\mathcal{H}_{\mathrm{out}} := \mathcal{H}_{\Lambda \setminus \Omega_{\mathrm{cut}}} \otimes \mathcal{H}_F$, and split $H_{\mathrm{tot}} = K + V$, where $V := \sum_{i : X_i \cap \Omega_{\mathrm{cut}} \neq \emptyset} h_i \otimes I_F$ collects all physical terms that meet $\Omega_{\mathrm{cut}}$ and $K$ collects all remaining physical terms together with $K_{\mathrm{ext}}$. After we shift $K$ and $E_0$ by a scalar so that $\min\operatorname{spec}(K) = 0$, we have $K \ge 0$ acting purely on $\mathcal{H}_{\mathrm{out}}$ and $\|V\| \le C_V s^2$, where $C_V$ depends only on $(q,\rho,J,\Delta_0)$ via~$M_1$.
+
+Since $K \ge 0$, we have $E_0 \ge -\|V\|$, and if we test $H_{\mathrm{tot}}$ on $|\alpha\rangle \otimes |\phi_0\rangle$ with $K|\phi_0\rangle = 0$, we see that $E_0 \le \|V\|$, whence $|E_0| \le \|V\| \le C_V s^2$. We set $\Lambda_{\mathrm{cut}} := s^{40}$, choose $s_{\mathrm{ch}}$ large enough that $\Lambda_{\mathrm{cut}} \ge 10 C_V s^2 + 10\Delta_0$ and $40 C_V^2/(\Delta_0 s^{36}) \le 1/4$ for all $s \ge s_{\mathrm{ch}}$, and let $Q := \mathbf{1}_{[0,\Lambda_{\mathrm{cut}}]}(K)$ on $\mathcal{H}_{\mathrm{out}}$ (which we identify with $I_{\mathrm{in}} \otimes Q$) with $Q^\perp := I - Q$. We then define the compressed tensor product $\mathcal{H}_{\mathrm{comp}} := \mathcal{H}_{\mathrm{in}} \otimes (Q\mathcal{H}_{\mathrm{out}})$ and the compressed Hamiltonian $H_{\mathrm{comp}} := Q H_{\mathrm{tot}} Q = K Q + Q V Q$.
+
+When we project $(K + V - E_0)\omega = 0$ onto $\operatorname{Im}Q^\perp$, we get $(K - E_0)Q^\perp\omega = -Q^\perp V\omega$, whence
+\begin{equation}\label{eq:qperp-bound}
+\|Q^\perp\omega\| \le \frac{\|V\|}{\Lambda_{\mathrm{cut}} - \|V\|} \le \frac{2 C_V}{s^{38}}.
+\end{equation}
+We set $\hat{\omega} := Q\omega / \|Q\omega\| \in \mathcal{H}_{\mathrm{comp}}$. Since $K \ge 0$ and $Q K Q^\perp = 0$, expanding $E_0 = \langle\omega, H_{\mathrm{tot}}\omega\rangle$ shows that $\langle Q\omega, H_{\mathrm{comp}} Q\omega\rangle \le E_0 + 2\|V\|\|Q^\perp\omega\| + \|V\|\|Q^\perp\omega\|^2$. We divide by $\|Q\omega\|^2 = 1 - \|Q^\perp\omega\|^2$ and apply $|E_0|\le\|V\|$ together with~\eqref{eq:qperp-bound} to get
+\begin{equation}\label{eq:comp-e0}
+\lambda_0(H_{\mathrm{comp}}) \le \langle\hat{\omega}, H_{\mathrm{comp}}\hat{\omega}\rangle \le E_0 + \frac{10 C_V^2}{s^{36}}.
+\end{equation}
+On the other hand, $H_{\mathrm{comp}}$ is the compression of $H_{\mathrm{tot}}$ to $\mathcal{H}_{\mathrm{comp}} \subseteq \mathcal{H}_\Lambda \otimes \mathcal{H}_F$, so the Courant--Fischer min--max (Cauchy interlacing) theorem gives
+\begin{equation}\label{eq:comp-interlacing}
+\lambda_0(H_{\mathrm{comp}}) \ge \lambda_0(H_{\mathrm{tot}}) = E_0, \qquad \lambda_1(H_{\mathrm{comp}}) \ge \lambda_1(H_{\mathrm{tot}}) \ge E_0 + \Delta_0.
+\end{equation}
+Combining~\eqref{eq:comp-e0} and~\eqref{eq:comp-interlacing}, $H_{\mathrm{comp}}$ has a unique normalized ground vector $\omega_{\mathrm{comp}} \in \mathcal{H}_{\mathrm{comp}}$ with spectral gap $\Delta_{\mathrm{comp}} \ge \Delta_0 - 10 C_V^2 s^{-36} \ge \frac{3}{4}\Delta_0 =: \Delta_1$. Moreover, $\Delta_1(1 - |\langle\omega_{\mathrm{comp}},\hat{\omega}\rangle|^2) \le \langle\hat{\omega}, (H_{\mathrm{comp}} - \lambda_0(H_{\mathrm{comp}}))\hat{\omega}\rangle \le 10 C_V^2 s^{-36}$, so for a suitable phase choice $\|\omega_{\mathrm{comp}} - \hat{\omega}\| \le C' s^{-18}$, and therefore
+\begin{equation}\label{eq:ucomp-dist}
+\|\omega_{\mathrm{comp}} - \omega\| \le C'' s^{-18}.
+\end{equation}
+
+Decompose $H_{\mathrm{comp}}$ into uniformly bounded summands:
+\begin{equation}\label{eq:hcomp-decomp}
+H_{\mathrm{comp}} = H_{\mathrm{patch}} + W_{\mathrm{bdry}} + \sum_{j=1}^{N_{\mathrm{bath}}} k_j^{\mathrm{bath}},
+\end{equation}
+where $H_{\mathrm{patch}} := \sum_{i \in I_{\mathrm{in}}} h_i \otimes Q$ sums all physical terms with $X_i \subseteq \Omega_{\mathrm{cut}}$; $W_{\mathrm{bdry}} := \sum_{i \in I_{\mathrm{bdry}}} Q h_i Q$ sums the $O(s)$ boundary terms whose supports cross $\partial\Omega_{\mathrm{cut}}$ (each of norm $\le J$ and disjoint from $\Omega_{(M_1-1)s}$ for $s > \rho$); and $N_{\mathrm{bath}} := \lceil s^{40}\rceil$ with $k_j^{\mathrm{bath}} := N_{\mathrm{bath}}^{-1} K Q$ ($0 \le k_j^{\mathrm{bath}} \le I$, supported purely on $Q\mathcal{H}_{\mathrm{out}}$). Write $\mathcal{A}_{\mathrm{comp}} := I_{\mathrm{in}} \sqcup I_{\mathrm{bdry}} \sqcup \{1,\dots,N_{\mathrm{bath}}\}$ and denote its terms by $h_a$ ($\|h_a\| \le J_1 := \max\{J,1,\Delta_0\}$). This verifies assumption~(1) of Lemma~\ref{lem:local-scanner} for $H_{\mathrm{base}} = H_{\mathrm{comp}}$ on $\mathcal{H}_{\mathrm{comp}}$.
+
+\emph{Step 2: Uniform-in-bath-dimension locality of positive constraints.}
+We repeat the spectral construction in the proof of~\cite[Proposition~4.3]{AL26} for $H_{\mathrm{comp}}$ and $\omega_{\mathrm{comp}}$, with $p = 1$ ($\alpha = 1/2$) and frequency cutoff $\delta = \Delta_1/2$ so that $\operatorname{supp}(\chi) \subseteq [-\Delta_1/2,\Delta_1/2] \subset (-\Delta_1,\Delta_1)$. Since $H_{\mathrm{comp}}$ has a nongeometric exterior factor, we do not quote the locality conclusions of~\cite[Proposition~4.3]{AL26}; instead we prove them directly in (a) and (b) below. For each $a \in \mathcal{A}_{\mathrm{comp}}$, we put
+\[
+M_a := \int_{\mathbb{R}} f(t)\, e^{it H_{\mathrm{comp}}} h_a e^{-it H_{\mathrm{comp}}}\,dt - \langle\omega_{\mathrm{comp}}, h_a\omega_{\mathrm{comp}}\rangle I, \qquad k_a := \frac{|M_a|}{c_*},
+\]
+with $c_* := \max\{1, J_1(\|f\|_1 + 1)\}$. Then $0 \le k_a \le I$, $k_a\omega_{\mathrm{comp}} = 0$, and $H_F := \sum_{a \in \mathcal{A}_{\mathrm{comp}}} k_a \ge g_F(I - |\omega_{\mathrm{comp}}\rangle\langle\omega_{\mathrm{comp}}|)$ with $g_F := \Delta_1 / c_*$. Partition $\mathcal{A}_{\mathrm{comp}}$ into interior terms $I_{\mathrm{mid}} := \{i \in I_{\mathrm{in}} : a_i \in \Omega_{2 M_2 s}\}$ and far terms $\mathcal{A}_{\mathrm{far}} := \mathcal{A}_{\mathrm{comp}} \setminus I_{\mathrm{mid}}$ (noting $|\mathcal{A}_{\mathrm{far}}| \le 2 s^{40}$).
+
+\emph{(a) Interior terms ($i \in I_{\mathrm{mid}}$).}
+Since $a_i \in \Omega_{2 M_2 s}$, $\operatorname{dist}(a_i, \partial\Omega_{\mathrm{cut}}) \ge 2 M_2 s$. Compare $\tau_t^{H_{\mathrm{comp}}}(h_i)$ with the purely patch-local evolution $\tau_t^{H_{\mathrm{patch}}}(h_i)$. Because $K Q$ commutes identically with $\tau_u^{H_{\mathrm{patch}}}(h_i)$ for all $u \in \mathbb{R}$, Duhamel's formula gives
+\[
+\bigl\|\tau_t^{H_{\mathrm{comp}}}(h_i) - \tau_t^{H_{\mathrm{patch}}}(h_i)\bigr\| \le \int_0^{|t|} \bigl\|[W_{\mathrm{bdry}},\, \tau_{\operatorname{sgn}(t)\tau}^{H_{\mathrm{patch}}}(h_i)]\bigr\|\,d\tau.
+\]
+Each of the $O(s)$ summands $Q h_j Q$ of $W_{\mathrm{bdry}}$ lies at distance at least $2 M_2 s - \rho$ from $a_i$ and commutes with every operator supported inside $N_{\frac{3}{2}M_2 s}(a_i)$ (the range of $E_{i, \frac{3}{2}M_2 s}$). By~\cite[Lemma~4.1]{AL26} for $H_{\mathrm{patch}}$, each commutator is bounded by $2J \|\tau_\tau^{H_{\mathrm{patch}}}(h_i) - E_{i,\frac{3}{2}M_2 s}(\tau_\tau^{H_{\mathrm{patch}}}(h_i))\| \le C e^{v|\tau| - c M_2 s}$, with no dependence on $\dim\mathcal{H}_{\mathrm{out}}$. Integrating over $\tau$ yields $\|\tau_t^{H_{\mathrm{comp}}}(h_i) - \tau_t^{H_{\mathrm{patch}}}(h_i)\| \le C s |t| e^{v|t| - c M_2 s}$. Using contractivity of $E_{i,l}$ twice to compare the two evolutions and applying~\cite[(4.4)]{AL26} to $\tau_t^{H_{\mathrm{patch}}}(h_i)$, we retain the two separate exponentials:
+\[
+\bigl\|\tau_t^{H_{\mathrm{comp}}}(h_i) - E_{i,l}(\tau_t^{H_{\mathrm{comp}}}(h_i))\bigr\| \le \min\bigl\{2J,\; C e^{v|t| - c l} + C s |t| e^{v|t| - c M_2 s}\bigr\}
+\qquad \bigl(0 \le l \le \tfrac{1}{2}M_2 s\bigr).
+\]
+Integrating against $f(t)$ by splitting at $|t| = \varepsilon l$ with $v\varepsilon < c/2$, the factor $s|t|$ is absorbed solely into the second exponential $e^{-c M_2 s + v\varepsilon l} \le e^{-\frac{1}{2}c M_2 s} \le e^{-c l}$ (uniformly even for fixed small~$l$), while the tail $|t| > \varepsilon l$ is bounded using $2J$ and $|f(t)| \le C e^{-c'|t|^{1/2}}$. Applying~\cite[(4.13)]{AL26} yields
+\begin{equation}\label{eq:bath-int-loc}
+\|k_i - E_{i,l}(k_i)\| \le C e^{-c_1 l^{1/2}} \qquad \bigl(i \in I_{\mathrm{mid}},\ 0 \le l \le \tfrac{1}{2} M_2 s\bigr).
+\end{equation}
+
+\emph{(b) Far terms ($a \in \mathcal{A}_{\mathrm{far}}$).}
+Let $E_{\mathrm{ext}}$ be the normalized conditional expectation averaging over independent Haar-random single-site unitaries on $\Omega_{M_2 s}$. Every $h_a$ ($a \in \mathcal{A}_{\mathrm{far}}$) is supported strictly outside $\Omega_{\frac{3}{2}M_2 s}$ (for $s > 2\rho/M_2$). Telescoping single-site averages over the $O(s^2)$ sites $y \in \Omega_{M_2 s}$ gives $\|M_a - E_{\mathrm{ext}}(M_a)\| \le \sum_{y \in \Omega_{M_2 s}} \sup_{U_y} \|[U_y, M_a]\|$. For each single-site unitary $U_y$ ($y \in \Omega_{M_2 s}$), $\|[U_y, \tau_t^{H_{\mathrm{comp}}}(h_a)]\| = \|[\tau_{-t}^{H_{\mathrm{comp}}}(U_y), h_a]\|$. Every boundary term in $W_{\mathrm{bdry}}$ lies at distance at least $3 M_2 s - \rho - 2$ from~$y$, while $K Q$ commutes with $\tau_{-\tau}^{H_{\mathrm{patch}}}(U_y)$; Duhamel's formula and~\cite[Lemma~4.1]{AL26} for $H_{\mathrm{patch}}$ (localizing $\tau_{-t}^{H_{\mathrm{patch}}}(U_y)$ to $N_{\frac{1}{2}M_2 s}(y) \subseteq \Omega_{\frac{3}{2}M_2 s}$, whose operators commute with~$h_a$) yield
+\[
+\bigl\|[U_y, \tau_t^{H_{\mathrm{comp}}}(h_a)]\bigr\| \le \min\bigl\{2 J_1,\; C s(1+|t|) e^{v|t| - c' s}\bigr\}.
+\]
+Integrating against $f(t)$ (splitting at $|t| = \varepsilon s$), summing over $y \in \Omega_{M_2 s}$, and applying~\cite[(4.13)]{AL26} gives
+\begin{equation}\label{eq:bath-far-loc}
+\|k_a - E_{\mathrm{ext}}(k_a)\| \le C e^{-c_2 s^{1/2}} \qquad (a \in \mathcal{A}_{\mathrm{far}}),
+\end{equation}
+uniformly in $\dim\mathcal{H}_F$ and~$L$.
+
+\emph{Step 3: Local truncation and application of Lemma~\ref{lem:local-scanner}.}
+Given any $u$ with $u_0 \le u \le s^2$ and any nonempty $S_0 \subseteq \Omega_{\frac{1}{2}M_2 s}$ with $|S_0| \le C_0 u^2$, put $r_0 := \lceil C_1 (\log u)^2 \rceil$ and define $\tilde{H} := \sum_{a \in \mathcal{A}_{\mathrm{comp}}} \tilde{h}_a$ on $\mathcal{H}_{\mathrm{comp}}$ by:
+\begin{itemize}
+\item for $i \in I_{\mathrm{mid}}$, $\tilde{h}_i := E_{i,r_i}(k_i)$ with $r_i := \min\bigl\{\lfloor\frac{1}{2}M_2 s\rfloor,\, \max\{r_0, \lfloor d_{\Omega_{\mathrm{cut}}}(a_i, S_0)/2\rfloor\}\bigr\}$ and designated support $N_{r_i}(a_i) \subseteq \Omega_{\mathrm{cut}}$;
+\item for $a \in \mathcal{A}_{\mathrm{far}}$, $\tilde{h}_a := E_{\mathrm{ext}}(k_a)$ with designated support $(\Omega_{\mathrm{cut}} \setminus \Omega_{M_2 s}) \cup Q\mathcal{H}_{\mathrm{out}}$.
+\end{itemize}
+By~\eqref{eq:bath-int-loc} and~\cite[(4.21)]{AL26}, the terms $i \in I_{\mathrm{mid}}$ with $r_i < \lfloor\frac{1}{2}M_2 s\rfloor$ contribute at most $C'|S_0| e^{-c' r_0^{1/2}}$ to $\|\tilde{H} - H_F\|$, those capped at $\lfloor\frac{1}{2}M_2 s\rfloor$ contribute at most $C s^2 e^{-c_1' s^{1/2}}$, and the $|\mathcal{A}_{\mathrm{far}}| \le 2 s^{40}$ far terms contribute at most $2 C s^{40} e^{-c_2 s^{1/2}}$ by~\eqref{eq:bath-far-loc}. Since $u \le s^2$ implies $u^{-1000} \ge s^{-2000} \gg (s^2 + s^{40}) e^{-c'' s^{1/2}}$ for $s \ge s_{\mathrm{ch}}$, choosing $C_1$ and $s_{\mathrm{ch}}$ sufficiently large ensures $\|\tilde{H} - H_F\| \le \epsilon_u := \min\{u^{-1000}, g_F/4\}$. Every far term $\tilde{h}_a$ ($a \in \mathcal{A}_{\mathrm{far}}$) is supported strictly outside $\Omega_{M_2 s} \supset S_0$, and every interior term $\tilde{h}_i$ meeting $S_0$ has $r_i = r_0$ and support $N_{r_0}(a_i) \subseteq \Omega_{M_2 s}$ (since $r_0 \ll s$ for $s \ge s_{\mathrm{ch}}$). Thus assumption~(2) of Lemma~\ref{lem:local-scanner} holds.
+
+By Lemma~\ref{lem:local-scanner}, we therefore have $I_{\omega_{\mathrm{comp}}}(T : (\Lambda \setminus T_{L_u}) \cup F) \le C u^{1-10^{-5}}$, where we identify $\omega_{\mathrm{comp}} \in \mathcal{H}_{\mathrm{comp}} \subseteq \mathcal{H}_\Lambda \otimes \mathcal{H}_F$. Finally, when we transfer from $\omega_{\mathrm{comp}}$ back to~$\omega$ using~\eqref{eq:ucomp-dist} and~\cite[Lemma~2.1]{AL26} charged solely to $T \subseteq \Omega_{3s}$ (where $\log\dim\mathcal{H}_T = O(s^2)$), we add an error of $O(s^2 \cdot s^{-18} + s^{-18}\log s) = O(s^{-16})$, which proves~\eqref{eq:bath-collar}.
+\end{proof}
+
+
+\section{Local swap estimate, multiscale cell tiling, and boundary-contour area law}\label{app:tiling}
+
+In this appendix, we give the detailed proofs of Theorem~\ref{thm:swap}, Proposition~\ref{prop:cell}, and Corollary~\ref{cor:local-area} from Section~\ref{sec:swap-angular}.
+
+\subsection{Proof of Theorem~\ref{thm:swap}}\label{subsec:proof-thm-swap}
+
+\begin{proof}[Proof of Theorem~\ref{thm:swap}]
+Let $\psi=\omega^{\otimes 2}$ and let $S$ swap the two copies on $A$.
+There is a contraction $W_Q$ on the doubled $Q$ such that
+\begin{equation}\label{eq:overlap}
+        z=\langle S\psi,W_Q\psi\rangle\ge e^{-2b}.
+\end{equation}
+To check that the root fidelity of $\sigma_{AC}$ and
+$\sigma_A\otimes\sigma_C$ is at least $e^{-b/2}$, we let
+$p_i,r_j$ and $v_i,w_j$ be their eigenvalues and normalized
+eigenbases. The weights $p_i|\langle v_i,w_j\rangle|^2$ sum to one,
+the expectation of $\log(p_i/r_j)$ equals $I_\omega(A:C)$, and the expectation of
+$\sqrt{r_j/p_i}$ equals the trace of the product of the two positive
+square roots, where we may omit zero weights since the support of the
+joint state lies in the product of the marginal supports. By Jensen's
+inequality and the bound of the trace by the trace norm, we get the root-fidelity lower bound.
+From Uhlmann's purification formula for fidelity~\cite{Uhl76}, we find an
+isometry $V$ from the space of $Q$ to auxiliary registers $Q_AQ_C$
+such that the transformed vector has overlap of modulus at least
+$e^{-b/2}$ with a product across $AQ_A\mid CQ_C$. To check this directly, we
+choose product bases on $AC$ and form the vectorizations of
+$\sqrt{\sigma_{AC}}$ and $\sqrt{\sigma_A}\otimes\sqrt{\sigma_C}$
+with column indices in $Q_AQ_C$. The second vector is a product
+across $AQ_A\mid CQ_C$. By polar decomposition, we act on the column index of the first vector
+by a unitary to reach overlap
+$\|\sqrt{\sigma_{AC}}(\sqrt{\sigma_A}\otimes\sqrt{\sigma_C})\|_1$.
+Since this first vector and $\omega$
+purify the same marginal, we extend the map between their purifying
+Schmidt vectors to the desired isometry $V$ (enlarging
+$Q_A$ and $Q_C$ if needed). The transformed vector then has largest squared Schmidt coefficient at least $e^{-b}$, so its purity on $AQ_A$ is at least $e^{-2b}$. Pulling the swap on $Q_A$ back through $V^{\otimes 2}$, we get $W_Q$ from the two-copy purity formula, which proves \eqref{eq:overlap}.
+
+Let $H_1$ be the sum of the two copies of the Hamiltonian and $H_0$
+the sum with only the interior terms retained. Write $H'_j=SH_jS$,
+$\phi=S\psi$ and
+\[
+ M_j(t)=e^{itH'_j}W_Q e^{-itH_j}\qquad (j=0,1).
+\]
+For a unitary $U_x$ on a doubled patch site write
+$\tau^K_t(U_x)=e^{itK}U_xe^{-itK}$. Multiplying the commutator on
+its two sides by unitaries gives
+\begin{align}
+ \|[U_x,M_0(t)]\|
+ &\le \|[\tau^{H_0}_{-t}(U_x),W_Q]\|
+     +\|\tau^{H'_0}_{-t}(U_x)-\tau^{H_0}_{-t}(U_x)\|\notag\\
+ &\le C_2 \exp(v|t|-\mu\,{\rm dist}(x,B)).
+ \label{eq:site-swap}
+\end{align}
+For the first term, we approximate the evolved one-site test by an operator
+in the ball of half the distance to $B$ using the finite-range
+propagation bound \cite[Lemma~4.1]{AL26} on the doubled on-site
+space, where the doubled interaction remains uniformly bounded. For the
+second term, we apply Duhamel's formula: the difference $H'_0-H_0$ is
+a sum of terms supported on $Z$ with a bounded norm sum per site, and by the same ball approximation we bound
+the commutator of each term with the evolved test by
+a constant times its norm and $\exp(v|t|-\mu_0 d)$, where $d$ is the distance to that term. When we sum
+over the at most $O((d+1)^2)$ sites at each distance and integrate
+in time, we get \eqref{eq:site-swap} after decreasing the spatial rate and
+increasing $v$ if needed, without needing any gap for $H_0$.
+
+We let $\mathcal T$ average over independent on-site unitaries on the
+doubled physical cores in $\mathcal P$. Since $M_0(t)$ already
+acts trivially on both exterior registers, we telescope the contractive
+averages and apply \eqref{eq:buffer-sum} to get
+\[
+     \|M_0(t)-\mathcal T M_0(t)\|\le C_3 e^{v|t|-\nu u}.
+\]
+The operator $K=H_1-H_0$ is invariant under $S$, and its exterior-only part
+commutes with $M_0(t)$. For each remaining term of $K$, we average over
+only its incident patch sites before we take the commutator; the averaged
+operator commutes with that term even when the term acts on all of
+$\mathcal E$. When we sum twice the term norms times the corresponding
+averaging errors, we get
+$\|[K,M_0(t)]\|\le C_4 e^{v|t|-\nu u}$ from the per-site norm budget.
+Since the equation for $M_1-M_0$ has inhomogeneous term $i[K,M_0]$
+and homogeneous propagator given by left and right unitary multiplication,
+we conclude that
+\[
+      \|M_1(t)-\mathcal T M_0(t)\|
+          \le C_5(1+|t|)e^{v|t|-\nu u}.
+\]
+
+We average $M_1(t)$ against the centered Gaussian of variance $u$. By the
+spectral theorem, this average maps $\psi$ to within $e^{-u\Delta_*^2/2}$
+of $z\phi$ (since on $\psi$ the integral equals $\exp[-u(H'_1-E)^2/2]W_Q\psi$,
+where $E$ is the doubled ground energy), and its adjoint maps $\phi$ to within the same error
+of $z\psi$, where $\Delta_*$ is the full gap lower bound.
+We choose $a>0$ with $va<\nu/2$, discard the times $|t|>au$ at cost at most $2e^{-a^2u/2}$, and replace
+the remaining integrand by $\mathcal T M_0(t)$ to get a contraction $T$ supported off both cores with
+\[
+     \|T\psi-z\phi\|+\|T^*\phi-z\psi\|\le C_6 e^{-cu}.
+\]
+We write $R_0=T/z=U|R_0|$ and extend the polar factor to a unitary on
+the same support. Since $|\sqrt{x}-1|\le |x-1|$ for $x\ge0$, we have
+\[
+ \|(U-R_0)\psi\|\le\|(R_0^*R_0-I)\psi\|
+ \le \|R_0\|\,\|R_0\psi-\phi\|+\|R_0^*\phi-\psi\|.
+\]
+Since $\|R_0\|\le z^{-1}$, we get $\|U\psi-\phi\|\le C_7 e^{-cu}/z^2$. On the first copy of the cores, $U\psi$ has the original marginal while $\phi$ has independent copies, so we apply contractivity of trace distance under partial trace and substitute \eqref{eq:overlap}.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:cell}}\label{subsec:proof-prop-cell}
+
+\begin{proof}[Proof of Proposition~\ref{prop:cell}]
+We first establish the input to the argument of
+\cite[Lemma~3.2]{PE26}. Fix $\beta\in(1-10^{-5},1)$ and a fixed
+integer $m_0$. Suppose $T$ is a union of at most $m_0$ sampled
+axis-parallel rectangles inside a square of side $v\le\ell$ in the
+window. For $v$ sufficiently large we claim
+\begin{equation}\label{eq:coarse}
+ I_\omega(T:Y)\le C_2\qquad
+        \text{if}\quad {\rm dist}(T,Y)>v^\beta .
+\end{equation}
+We may include all sites outside $\mathcal P$, as well as $F$, in
+the remote system, and we assume $T$ is nonempty. In the notation of
+Theorem~\ref{thm:swap}, we write $T_j$ for the integer sup-norm
+enlargement by $j$ and choose
+\[
+     A=T_{\lfloor v^\beta/4\rfloor},\qquad
+     C=(A_{L_u})^c,\qquad L_u=\lfloor u^{1-10^{-5}}\rfloor,
+\]
+with $u=\lceil C_3 v\rceil$. The enlarged set $A$ is a union
+of at most $m_0$ rectangles of total diameter at most $2v$.
+Integer samples of half-open rectangles are samples of closed
+rectangles after moving their edges. Thus $s_0=\lceil 3v\rceil$
+and a sufficiently large fixed $C_3$ give an admissible template.
+For large $v$ we have $L_u=o(v^\beta)$ and $L_u\le s_0$.
+
+We apply Theorem~\ref{thm:local-collar-exact} or
+Theorem~\ref{thm:local-collar-bath} with chart scale $s=8\ell$,
+template $A$, and physical cut $\Omega_{\rm patch}$.
+Both the template and its $L_u$ enlargement lie in $\Omega_{6\ell}$,
+and we have $u\le s^2$ above a fixed threshold. Here and in the definition
+of $C_{\rm patch}$, we take $M_2\ge10(D_0+1)$ from the outset (enlarging $M_1$ and $M_0$ if needed),
+so the distance to the patch edge is at least
+$8M_0\ell-6\ell-2>4D_0s_0+2L_u$.
+We thus have $I_\omega(A:C)\le C_4 v^{1-10^{-5}}$.
+
+We next take cores $A_0=T$ and $C_0=(T_{\lfloor v^\beta\rfloor})^c$.
+Since the buffer and crossing supports have $O(v^2)$ sites at distance
+at least $c_1v^\beta$ from both cores, we sum exponential tails over
+these sites and bound the sum in \eqref{eq:buffer-sum} by
+$C_5 v^2 e^{-c_2v^\beta}$. From Theorem~\ref{thm:swap} at scale
+$v^\beta$, we get trace distance at most $C_6e^{-c_3v^\beta}$
+from a product since $\beta>1-10^{-5}$. We then apply the conditional
+entropy continuity bound~\cite[Lemma~2]{AFW16}, under which a trace distance
+$\delta$ changes $S(U\mid V)$ by at most
+\begin{equation}\label{eq:small-system}
+     2\delta\log\dim\mathcal H_U+
+        (1+\delta) h_2\bigl(\delta/(1+\delta)\bigr),
+\end{equation}
+where $h_2$ is binary entropy with natural logs. Applied with $U=T$,
+this costs only a polynomial in $v$ times an exponentially small
+quantity, since $|T|=O(v^2)$. This proves \eqref{eq:coarse} by
+data processing. A remote set using only part of $\mathcal E$
+is covered by first including all of $\mathcal E$.
+
+We now carry out the geometric and entropic steps for \eqref{eq:conditional-cell}.
+Following \cite[Lemma~3.2]{PE26}, we assign label $0$ to the exterior
+cells in $B$ and label $1$ to the rest of the exterior of
+$G$ (including any nonspatial register), using the same ambient grid
+around $G$. We fill $G$ in stages with two ordered
+families of tiles carrying labels $0$ and $1$, leaving at most
+$C_7(1+\log r)^K$ exceptional sites. At scale~$v$, we make each tile a union of boundedly many rectangles inside a square
+of side~$v$, at distance at least $v^\gamma$ from the exterior
+of its own label and from every earlier tile of that label, where we fix $\beta<\gamma<1$.
+
+We start with $G$ as the only active square. At each generation, the
+active squares share the same side $v$ and lie at pairwise distance $>10v$, while in the radius-$v$ padding of each square the boundaries between the two
+assigned labels and the unassigned region lie on a bounded number
+of horizontal and vertical lines, including the square sides, with
+parallel spacings at least $v/8$ (which holds initially by the grid).
+We set $t=v^\gamma$, and around each represented line intersection within
+$10t$ of the square we reserve a square of radius $4t$ without changing
+any assigned points. At every remaining unassigned point, the
+$t$-neighborhood meets at most one line and therefore sees at most one old label; we assign label $1$ to points within $t$ of old label $0$,
+and label $0$ to the rest. In each active square, we thus get boundedly many rectangular
+pieces that we group into one tile per label, with the required separation from all previous tiles of the same label, while new tiles in different active squares stay separated by the old spacing.
+
+At the next generation, we activate the reserved squares that meet unassigned sites; each has side $8t$. By the old spacing, once $v$ exceeds a fixed threshold these children lie more than ten times their side apart. In the padding of each child, the only old lines are those through its center, and the new boundary offsets lie in $\{0,\pm t,\pm4t\}$ (including the child's sides). We thus preserve the inductive spacing. Throughout, we use coordinatewise half-open chambers and assign points on lines to the adjacent chamber in the positive coordinate directions, so all closed-chamber distances above remain valid. We stop at a large fixed threshold and call all remaining sites exceptional. Above that threshold we have $8v^\gamma\le v^{(1+\gamma)/2}$, so bounded branching over $O(1+\log\log(e+r))$ generations gives our polylogarithmic bound on tiles and exceptional sites together.
+
+We now apply the chain rule first to tiles of label $0$ in creation order,
+then to exceptional sites, and finally to label $1$ in reverse creation
+order. For a tile $U$ of label $0$ with conditioning system $Z'$, we have
+$I(U:C\mid Z')\le I(U:CZ')$, which we bound by \eqref{eq:coarse} using
+the separation proved above and ${\rm dist}(U,C)\ge ar\ge av$ once we choose the stopping threshold large enough that both $v^\gamma$
+and $av$ exceed $v^\beta$. For label $1$, purity gives
+$I(U:C\mid Z')=I(U:C\mid (UCZ')^c)$, where the complementary conditioning
+system consists of earlier tiles of label $1$ and a subset of the
+exterior of label $1$, so we apply the same bound. Each exceptional
+site costs at most $2\log q$; summing over all tiles and exceptional sites proves \eqref{eq:conditional-cell}.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:local-area}}\label{subsec:proof-cor-local-area}
+
+\begin{proof}[Proof of Corollary~\ref{cor:local-area}]
+For any two sets of sites $U,V$, subadditivity and weak monotonicity
+give
+\[
+ S(U\mathbin{\triangle}V)
+ \le S(U\setminus V)+S(V\setminus U)\le S(U)+S(V).
+\]
+Here the last inequality is weak monotonicity for the intersection
+conditioned on the two disjoint differences, which follows from
+strong subadditivity by purification. We draw the unit squares centered
+at the sites of $A'$ and keep only the edges that separate occupied and
+unoccupied squares. Since the occupancy changes an even number of
+times around every dual vertex, these dual grid edges form
+a finite even graph, so we can decompose them into simple cycles
+by removing cycles successively. To see that the symmetric difference of the
+lattice sites inside these cycles equals $A'$, we start
+outside the bounding box and walk along nearest-neighbor edges to any
+site, where each crossed boundary edge toggles both membership in~$A'$ and the parity of cycle interiors. All cycles lie in the bounding
+box of the drawn unit squares, so their interiors contain only sites
+of the original central box, and their lengths sum to the stated perimeter.
+
+We now fix one such interior $D'$ of boundary length $p$, and we lay down a nested grid of dyadic squares of sides $r=1,2,4,\ldots$ with lines between lattice sites. We retain the maximal squares that lie
+inside the polygon at distance at least $r$ from its boundary,
+and we add all remaining interior unit cells individually, which partitions~$D'$. For every maximal square, its parent fails either
+containment or the clearance condition, so its distance to the boundary
+is at most $4r$, and every remaining unit cell also lies within a
+bounded distance of the boundary. If we walk along the boundary in steps of arc length at most $r$, we cover it by at most $1+\lceil p/r\rceil$ balls of radius $r$, and each ball enlarged
+by $6r$ meets a bounded number of cells at scale~$r$. Since every
+nonempty retained scale satisfies $r\le p$, we have $O(p/r)$
+cells of side~$r$.
+
+We order the cells by nonincreasing side length, breaking ties arbitrarily, and for each cell $G$ we let $B$ be the union of the earlier cells while $C=(D')^c$ includes the exterior register. Since every earlier cell is a
+union of cells of the grid of $G$, in Proposition~\ref{prop:cell} we assign label $0$ to~$B$ and label $1$ to $C$ and the later cells of~$D'$, so we need separation only between $C$ and~$G$. Every maximal square has the required
+clearance, while for unit cells we use the elementary bound
+$2\log q$. By purity and the chain rule, we therefore have
+\[
+  2S_\omega(D')=I_\omega(D':(D')^c)
+      \le C_1 p\sum_{j\ge0}2^{-j}(1+j)^K\le C_2p.
+\]
+When we sum over the cycles and apply the symmetric-difference inequality,
+we prove the claim, including the case of the empty set.
+\end{proof}
+
+\section{Exterior pins, sharpness, and auxiliary spectral lemmas}\label{app:aux}
+
+In this appendix, we collect the exterior-pinning, padding, checkerboard, and sharpness proofs from Section~\ref{sec:storage-proofs} together with the auxiliary spectral, transport, and isoperimetric proofs from Section~\ref{sec:area-law}.
+
+\subsection{Exterior pinning, padding, and checkerboard lemmas for Section~\ref{sec:storage-proofs}}\label{subsec:proof-sec4-pins}
+
+\begin{proof}[Proof of Lemma~\ref{lem:exact-pin}]
+Let $\rho_Q$ be the common reduced state of the $\psi_\alpha$ on $Q$. (Taking $O=|k\rangle\langle j|$ in
+Definition~\ref{def:correctable} shows that $\langle\psi_\alpha|O|\psi_\beta\rangle=\delta_{\alpha\beta}c(O)$, so all
+$\psi_\alpha$ have the same marginal on $Q$.) Fix an eigenbasis $(|j\rangle)$ of $\rho_Q$ with eigenvalues $p_j>0$ on its
+support, and expand $|\psi_\alpha\rangle=\sum_j|j\rangle\otimes|\tilde e_{j,\alpha}\rangle$ with
+$\tilde e_{j,\alpha}\in\mathcal{H}_{Q^c}$. Then
+\[
+\langle\tilde e_{k,\alpha}|\tilde e_{j,\beta}\rangle=\langle\psi_\alpha|\,(|k\rangle\langle j|\otimes I)\,|\psi_\beta\rangle
+=\delta_{\alpha\beta}\,\operatorname{Tr}\big(\rho_Q|k\rangle\langle j|\big)=\delta_{\alpha\beta}\delta_{jk}p_j .
+\]
+Hence the vectors $e_{j,\alpha}=p_j^{-1/2}\tilde e_{j,\alpha}$ are orthonormal in the pair $(j,\alpha)$. Define orthonormal
+vectors $|\chi_j\rangle=D^{-1/2}\sum_\alpha|e_{j,\alpha}\rangle|\alpha\rangle_F$ and $E=\sum_j|\chi_j\rangle\langle\chi_j|$. Then
+$|\Psi\rangle=\sum_j\sqrt{p_j}\,|j\rangle|\chi_j\rangle$. A general vector of $\operatorname{Im}P\otimes\mathcal{H}_F$ is
+$x=\sum_{\alpha,\beta}c_{\alpha\beta}|\psi_\alpha\rangle|\beta\rangle_F
+=\sum_j\sqrt{p_j}\,|j\rangle\otimes\sum_{\alpha,\beta}c_{\alpha\beta}|e_{j,\alpha}\rangle|\beta\rangle_F$. Since
+$\langle\chi_k|\,(|e_{j,\alpha}\rangle|\beta\rangle)=D^{-1/2}\delta_{jk}\delta_{\alpha\beta}$,
+\[
+Ex=\Big(D^{-1/2}\sum_\alpha c_{\alpha\alpha}\Big)\sum_j\sqrt{p_j}\,|j\rangle|\chi_j\rangle=\langle\Psi|x\rangle\,|\Psi\rangle .
+\]
+This proves (1). Since $E$ is self-adjoint and preserves $\operatorname{Im}(P\otimes I_F)$, it preserves the orthogonal
+complement as well, which gives (2). For (3), we note from (2) that $G$ commutes with $P\otimes I_F$: on $\operatorname{Im}P\otimes\mathcal{H}_F$ it equals
+$\Delta(I-|\Psi\rangle\langle\Psi|)$, while on the orthogonal complement we have $H\otimes I_F\ge\Delta$ and $\Delta(I-E)\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:padding}]
+The padding Hamiltonian commutes with $H$ and has unique ground state $|0\cdots0\rangle$ with gap $w+\Delta$, which gives the stated spectrum and spectral projection $\widehat P = P \otimes |0\cdots0\rangle\langle 0\cdots0|$. For any product operator
+$O=O_1\otimes O_2$ with $O_1$ on $\widehat Q\cap\Lambda$ and $O_2$ on $\widehat Q\setminus\Lambda$ we have
+$\widehat PO\widehat P=(PO_1P)\otimes\langle0|O_2|0\rangle|0\rangle\langle0|\in\mathbb{C}\widehat P$, and we extend to general operators by linearity. The decoder claim
+holds since $\widehat\Psi$ is a product across $\Lambda F$ and the padding.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:checkerboard-separation}]
+We write $\bar X=[\alpha,\alpha']\times[\beta,\beta']$. If $\bar X'$ is not a diagonal neighbor of $\bar X$, then a full cell separates them in some coordinate, so we have $\operatorname{dist}_\infty(x,\bar X')\ge\ell+1$. A diagonal neighbor meets the
+closed $1$-neighborhood of $\bar X$ only near one corner; assuming without loss of generality that $\bar X'\subseteq[\alpha'+1,\infty)\times[\beta'+1,\infty)$
+(cyclically on the torus), for every $x\in\bar X$ we compute
+$\operatorname{dist}_\infty(x,\bar X')=1+\max(\alpha'-x_1,\beta'-x_2)=1+\operatorname{dist}_\infty\big(x,(\alpha',\beta')\big) \ge\operatorname{dist}_\infty(x,V_{\bar X})\ge d(x)$. Since $x\notin T$, this distance is also $>s_*$, and the other three corners are symmetric.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:approx-pin}]
+$\mathcal{D}_Q^\dagger$ is unital and completely positive, so $0\le E\le I$. The value $\langle\Psi|E|\Psi\rangle$ is the second
+expression for $F_e$, by duality. Let $M_E$ be the compression of $E$ to $\operatorname{Im}P\otimes\mathcal{H}_F\cong\mathbb{C}^D\otimes F$
+via $V\otimes I$. Then
+\[
+\operatorname{Tr}M_E=\operatorname{Tr}\big[E\,(\operatorname{Tr}_QP\otimes I_F)\big]
+=\operatorname{Tr}\big[(\mathcal{D}_Q(\operatorname{Tr}_QP)\otimes I_F)\,|\Phi\rangle\langle\Phi|\big]
+=\tfrac1D\operatorname{Tr}\,\mathcal{D}_Q(\operatorname{Tr}_QP)=1,
+\]
+because $\mathcal{D}_Q$ preserves trace, $\operatorname{Tr}P=D$, and $\operatorname{Tr}_F|\Phi\rangle\langle\Phi|=I/D$. Since $M_E\ge0$, for a unit
+$a\perp\Phi$ (in these coordinates) we get $\langle a|M_E|a\rangle\le\operatorname{Tr}M_E-\langle\Phi|M_E|\Phi\rangle\le\varepsilon$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:approx-spectral}]
+Since $(h\otimes I)|\Phi\rangle=(I\otimes h^T)|\Phi\rangle$ and $(H\otimes I)(V\otimes I)=(V\otimes I)(h\otimes I)$ on $\mathbb{C}^D\otimes F$,
+we get $(H\otimes I-I\otimes h^T)\Psi=0$. The operator $H\otimes I-I\otimes h^T$ commutes with $P\otimes I$. It is $\ge-w$ on
+$\operatorname{Im}P\otimes\mathcal{H}_F$ and $\ge(w+\Delta)-w=\Delta$ on the complement. Let $x\perp\Psi$ be a unit vector, and write
+$x=a+b$ with $a=(P\otimes I)x$. Then $a\perp\Psi$, because $\Psi\in\operatorname{Im}(P\otimes I)$. Using Lemma~\ref{lem:approx-pin},
+$\langle x|E|x\rangle\le(\|E^{1/2}a\|+\|E^{1/2}b\|)^2$, and $2\|a\|\|b\|\le1$:
+\begin{align*}
+\langle x|G|x\rangle&\ge-w\|a\|^2+\Delta\|b\|^2+t\big[(1-\varepsilon)\|a\|^2-2\sqrt\varepsilon\|a\|\|b\|\big]\\
+&\ge(\Delta-t\varepsilon)\|a\|^2+\Delta\|b\|^2-t\sqrt\varepsilon\ \ge\ \tfrac34\Delta .
+\end{align*}
+Here we used $t-w\ge\Delta$ and $t\varepsilon\le t\sqrt\varepsilon\le\Delta/8$. Next,
+$0\le\langle\Psi|G|\Psi\rangle=t\langle\Psi|I-E|\Psi\rangle\le t\varepsilon$, and $\|G\Psi\|=t\|(I-E)\Psi\|\le t\sqrt\varepsilon$
+because $(I-E)^2\le I-E$. By the Courant--Fischer principle, we have $\lambda_1(G)\ge\tfrac34\Delta$. For any unit vector $\gamma\Psi+x'$ with
+$x'\perp\Psi$, we get
+$\langle\cdot|G|\cdot\rangle\ge-2t\sqrt\varepsilon\|x'\|+\tfrac34\Delta\|x'\|^2\ge-\tfrac{4t^2\varepsilon}{3\Delta}$, so
+$|\lambda_0(G)|\le t\sqrt\varepsilon\le\Delta/8$ and the spectral gap is at least $\tfrac58\Delta\ge\Delta/2$. Finally, we let $\Pi$ project onto
+$u^\perp$, which gives $(\lambda_1-\lambda_0)\|\Pi\Psi\|\le\|\Pi(G-\lambda_0)\Psi\|\le\|G\Psi\|+|\lambda_0|\le2t\sqrt\varepsilon$, and the trace
+distance between the two pure states therefore equals $\|\Pi\Psi\|\le4t\sqrt\varepsilon/\Delta$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:sharpness}}\label{subsec:proof-sharpness}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharpness}]
+For the distance claim, the case $D=1$ is immediate, and when $D>1$ we have
+$d\le L^2$ since operators on the whole lattice cannot all have
+scalar compression. For $d=1$, we use the trivial dimension bound
+$D\le q^{L^2}$, and for integer $d\ge2$ we choose
+$R=\lfloor\sqrt{d-1}\rfloor$, so that every $R$-square supports fewer than
+$d$ sites (hence is correctable) and satisfies $R^2\ge d/8$, after which we apply
+Theorem~\ref{thm:exact-storage}. Note that we use only the
+inscribed square here, whereas the commuting bound of~\cite{BPT10}
+achieves the stronger power $d^2$.
+
+For sharpness, we write out the planar surface-code construction explicitly,
+following the independent patch idea of~\cite{BPT10}. We set $m = R+1$,
+consider the square grid with vertices $(i,j)$ ($0\le i,j\le m$), keep every horizontal edge while omitting the vertical edges at $i=0,m$, and place one qubit on each retained edge, for $2m^2$ qubits in total.
+For each vertex with $0<i<m$, we take the product of Pauli $X$ on its
+incident edges, and for each of the $m^2$ unit faces we take the product
+of Pauli $Z$ on its retained boundary edges; since each star and each
+face overlap in zero or two edges, all checks commute.
+
+We check that the $m^2-1$ star checks are independent: in any nonempty product, if we follow a path from a selected vertex to the left boundary, we meet an edge with exactly one selected endpoint. The face checks are independent as well, since a highest selected face contributes its upper horizontal edge. For a mixed product to be scalar, its binary $X$ and $Z$ supports must both vanish, so only the empty product is scalar. When we expand the product of the commuting projectors $(I+S)/2$ over all checks $S$, every nonidentity Pauli product has trace zero, and we see that the common $+1$ space has dimension $2^{2m^2-(m^2-1)-m^2}=2$.
+
+Next, we take the product of $Z$ over all horizontal edges in any row and the product of $X$ over all horizontal edges between columns $i$ and $i+1$ for any fixed $0\le i<m$. Both operators preserve this two-dimensional space, since each row meets a star in zero or two edges and each such column of horizontal edges meets a face in zero or two edges. Since their supports cross at a single edge, the two products anticommute, and we conclude that they act irreducibly on the $+1$ space because one swaps the two eigenspaces of the other.
+
+We embed this code in a block of side $2m+1$ on the physical lattice by placing the
+qubits at doubled edge midpoints, so that every check support has graph
+diameter at most two. Since there are $m+1$ distinct row coordinates and
+$m$ distinct column coordinates, any $R$-square (including one that wraps around the ambient torus) misses at least one row and at least one column of horizontal edges in
+each block, so the corresponding
+anticommuting pair is supported outside the erased square.
+
+We then pack $\lfloor L/(2m+1)\rfloor^2$ disjoint blocks, fix all unused
+sites to product states by on-site projectors, and place the Hamiltonian
+terms $(I-S)/2$ on the qubits. When $q>2$, we penalize the orthogonal
+complement of the qubit at each used site by an on-site projector
+and extend each check projector by zero outside the tensor product
+of the qubit spaces on its support; fixing either the qubit or complementary sector at each site shows that all terms still commute.
+The common zero space is exactly the tensor product of the code
+spaces with the unused sites fixed, and the gap equals one since all energies
+are integers and a single unused site can be excited independently.
+Any operator on an erased square compresses to an operator that commutes with
+an irreducible Pauli pair on every factor, hence to a scalar. For
+$L\ge10R$, we have $2m+1\le5R$, so we fit at least
+$(L/(10R))^2$ blocks, each contributing $\log 2$ to $\log D$.
+\end{proof}
+
+\subsection{Cross-commutation and pinned spectrum for Section~\ref{sec:area-law}}\label{subsec:proof-sec5-aux}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cross}]
+By~\eqref{eq:filter-properties}, $\widetilde O_1$ commutes with $P$ and $P\widetilde O_1 P = P O_1 P$, so
+\[
+[PO_1P,PO_2P] = P\widetilde O_1 PO_2P - PO_2P\widetilde O_1 P = P[\widetilde O_1,O_2]P .
+\]
+Assume without loss of generality that $|D_1| \le |D_2|$ (otherwise swap $O_1$ and $O_2$ using antisymmetry of the commutator). Writing $\alpha_u(O) := e^{iHu} O e^{-iHu}$, we have $\|[\alpha_\tau(O_1), O_2]\| = \|[O_1, \alpha_{-\tau}(O_2)]\|$. Averaging $\alpha_{-\tau}(O_2)$ over independent on-site unitaries on $D_1$ and telescoping over the $|D_1|$ sites $x \in D_1$ yields
+\[
+\bigl\|[\alpha_\tau(O_1), O_2]\bigr\| \le 2 \sum_{x \in D_1} \sup_{U_x \text{ unitary}} \bigl\|[\alpha_\tau(U_x), O_2]\bigr\|.
+\]
+Approximating each single-site evolution $\alpha_\tau(U_x)$ by its conditional expectation onto the graph ball of radius $r - 1$ around $x$ via~\cite[Lemma~4.1]{AL26} (whose graph-distance iteration holds identically on open grids and tori with uniform polynomial ball growth) yields
+\[
+\bigl\|[e^{iH\tau}O_1e^{-iH\tau},O_2]\bigr\| \le C\min(|D_1|,|D_2|)\,e^{v|\tau|-cr} .
+\]
+Integrate against $|f|$, splitting at $|\tau| = c r / (2v)$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pinned-spectrum}]
+Part~(b) follows directly from Weyl's inequality. For part~(a), we take a unit vector $x\perp v_i$ and write $a=Px$ and $b=x-a$, so that $a\perp v_i$ and
+$\langle a|E_i|a\rangle=\langle a|PE_iP|a\rangle\le\theta\|a\|^2$. We then have
+$\langle x|E_i|x\rangle\le(\sqrt\theta\|a\|+\|b\|)^2\le2\theta\|a\|^2+2\|b\|^2$ and
+$\langle x|H_i|x\rangle\ge(w+\Delta-2t)\|b\|^2-2t\theta\|a\|^2\ge-2t\theta$, whence $\lambda_1(H_i)\ge-2t\theta$ by the Courant--Fischer principle.
+Setting $\mu=\langle v_i|H_i|v_i\rangle\le w-t(1-\kappa)$, we see that $\lambda_1-\lambda_0\ge\lambda_1-\mu\ge t(1-\kappa-2\theta)-w\ge t/2$. Using
+$\langle E_i^2\rangle-\langle E_i\rangle^2\le\langle E_i\rangle(1-\langle E_i\rangle)\le\kappa$, we also bound
+$\|(H_i-\mu)v_i\|\le\|(H-\langle H\rangle_{v_i})v_i\|+t\|(E_i-\langle E_i\rangle_{v_i})v_i\|\le w+t\sqrt\kappa$. If we let $\Pi$ project onto $u_i^\perp$, then
+$(\lambda_1-\mu)\|\Pi v_i\|\le\|\Pi(H_i-\mu)v_i\|$, so we get $\|\Pi v_i\|\le2(w/t+\sqrt\kappa)$ and hence
+$\|u_i-v_i\|^2=2-2\langle u_i|v_i\rangle\le2\|\Pi v_i\|^2$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:pins-all}}\label{subsec:proof-pins-all}
+
+\begin{proof}[Proof of Lemma~\ref{lem:pins-all}]
+If $m=1$, take $E_1=I$. Assume $m\ge2$ and set $\sigma_i=\operatorname{Tr}_Z|v_i\rangle\langle v_i|$ on $\mathcal{H}_{\Lambda\setminus Z}$. For $i\neq j$ and every contraction $O$ on $Z$, splitting $O$ into Hermitian real and imaginary parts gives $|\langle v_i|O|v_j\rangle|\le2\eta$. Fix $i$ and define the uniform mixture $\bar\sigma_i := \frac{1}{m-1}\sum_{j\neq i}\sigma_j$. Introduce an $(m-1)$-dimensional register $A_{\mathrm{aux}}$ with an orthonormal basis $\{|j\rangle_{A_{\mathrm{aux}}} : j\neq i\}$ and a fixed unit vector $|*\rangle_{A_{\mathrm{aux}}}$; then $|\xi_i\rangle := (m-1)^{-1/2}\sum_{j\neq i} |v_j\rangle \otimes |j\rangle_{A_{\mathrm{aux}}}$ purifies $\bar\sigma_i$, while $|v_i\rangle \otimes |*\rangle_{A_{\mathrm{aux}}}$ purifies $\sigma_i$. For any unitary $U$ on $\mathcal{H}_Z \otimes \mathcal{H}_{A_{\mathrm{aux}}}$, write $U(|v_i\rangle\otimes|*\rangle) = \sum_{j\neq i}(U_j|v_i\rangle)\otimes|j\rangle$, where $\sum_{j\neq i} U_j^* U_j \le I_Z$ and hence $\|U_j\|\le 1$. Thus
+\[
+\bigl|\langle \xi_i|\, U(|v_i\rangle\otimes|*\rangle)\bigr| \le \frac{1}{\sqrt{m-1}}\sum_{j\neq i}\bigl|\langle v_j|U_j|v_i\rangle\bigr| \le 2\eta\sqrt{m-1}.
+\]
+By Uhlmann's theorem~\cite{Uhl76}, the root fidelity satisfies $F(\sigma_i,\bar\sigma_i) = \operatorname{Tr}|\sqrt{\sigma_i}\sqrt{\bar\sigma_i}| \le 2\eta\sqrt{m-1}$. Recall the elementary Powers--St\o rmer bound $\|\sqrt{\rho} - \sqrt{\tau}\|_2^2 \le \|\rho - \tau\|_1$ for density operators $\rho,\tau$: setting $A = \sqrt{\rho}-\sqrt{\tau} = A_+ - A_-$ ($A_\pm\ge 0$ orthogonal with support projections $P_\pm$) and $B = \sqrt{\rho}+\sqrt{\tau}$, we have $\rho-\tau = \frac12(AB+BA)$, $B - A = 2\sqrt{\tau}\ge 0$, and $B + A = 2\sqrt{\rho}\ge 0$; hence
+\[
+\operatorname{Tr}(|A|B) - \operatorname{Tr}(A^2) = \operatorname{Tr}\bigl(A_+(B-A)\bigr) + \operatorname{Tr}\bigl(A_-(B+A)\bigr) \ge 0,
+\]
+so $\|\rho-\tau\|_1 \ge \operatorname{Tr}\bigl((P_+-P_-)(\rho-\tau)\bigr) = \operatorname{Tr}(|A|B) \ge \operatorname{Tr}(A^2) = \|\sqrt{\rho}-\sqrt{\tau}\|_2^2$.
+Since $\operatorname{Tr}(\sqrt{\rho}\sqrt{\tau}) \le \operatorname{Tr}|\sqrt{\rho}\sqrt{\tau}| = F(\rho,\tau)$, we get $\frac12\|\sigma_i-\bar\sigma_i\|_1 \ge 1 - F(\sigma_i,\bar\sigma_i) \ge 1 - 2\eta\sqrt{m-1}$. Let $E_i$ be the orthogonal projection onto the nonnegative eigenspace of $\sigma_i - \bar\sigma_i$; then $\operatorname{Tr}(E_i\sigma_i) - \operatorname{Tr}(E_i\bar\sigma_i) = \frac12\|\sigma_i-\bar\sigma_i\|_1 \ge 1 - 2\eta\sqrt{m-1}$. Since $0\le\operatorname{Tr}(E_i\sigma_i),\operatorname{Tr}(E_i\bar\sigma_i)\le 1$, it follows that $\operatorname{Tr}(E_i\sigma_i)\ge 1 - 2\eta\sqrt{m-1}\ge 1-\kappa$ and $\operatorname{Tr}(E_i\bar\sigma_i)\le 2\eta\sqrt{m-1}$, whence $\operatorname{Tr}(E_i\sigma_j)\le 2\eta(m-1)^{3/2}\le 2m^2\eta = \kappa$ for every $j\neq i$. Finally, in the basis $(v_j)$ the positive matrix $PE_iP$ satisfies $0\le 1-e_{ii}\le\kappa$ and $0\le e_{jj}\le\kappa$ for $j\neq i$, so $|e_{jk}|\le\sqrt{e_{jj}e_{kk}}\le\sqrt\kappa$ whenever $(j,k)\neq(i,i)$. Bounding the operator norm by the Frobenius norm yields $\|PE_iP-|v_i\rangle\langle v_i|\|\le m\sqrt\kappa = \theta$.
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:transport}}\label{subsec:proof-transport}
+
+\begin{proof}[Proof of Lemma~\ref{lem:transport}]
+(i) $\|\mathcal{U}(t)-I\|\le\int_0^t\|\mathcal{D}(\lambda)\|d\lambda\le t\|W_\gamma\|_1\|E_i\|$. (ii) For a contraction $O$ on $B$,
+$|\langle w_i|O|w_i\rangle-\langle u_i|O|u_i\rangle|\le\int_0^t\|[\mathcal{D}(\lambda),O]\|d\lambda$, and
+\[
+\|[\mathcal{D}(\lambda),O]\|\le\int|W_\gamma(\tau)|\,\big\|\big[E_i,\ e^{-iH(\lambda)\tau}Oe^{iH(\lambda)\tau}\big]\big\|\,d\tau .
+\]
+Let $c,v>0$ be the propagation constants of~\cite[Lemma~4.1]{AL26}. For $|\tau|\le T_0 := 9 c s / v$, Duhamel's formula gives
+\[
+\big\|e^{-iH(\lambda)\tau}Oe^{iH(\lambda)\tau}-e^{-iH\tau}Oe^{iH\tau}\big\|\le\lambda\int_0^{|\tau|}\big\|\bigl[E_i,\, e^{-iH\operatorname{sgn}(\tau)\sigma}Oe^{iH\operatorname{sgn}(\tau)\sigma}\bigr]\big\|\,d\sigma .
+\]
+For any real $u'$, write $\alpha_{u'}(O) := e^{iHu'}Oe^{-iHu'}$ and bound $\|[E_i, \alpha_{u'}(O)]\| = \|[\alpha_{-u'}(E_i), O]\|$ by averaging $\alpha_{-u'}(E_i)$ over independent on-site unitaries on $B$: telescoping over the $|B|$ sites $x \in B$ yields $\|[E_i, \alpha_{u'}(O)]\| \le 2\sum_{x \in B} \sup_{U_x} \|[E_i, \alpha_{u'}(U_x)]\|$. Approximating each single-site evolution $\alpha_{u'}(U_x)$ onto the graph ball $N_{19s}(x)$ via~\cite[Lemma~4.1]{AL26} (whose operators commute with~$E_i$, since $\operatorname{dist}(B,\operatorname{supp} E_i) \ge 20s$) gives $\|[E_i, \alpha_{u'}(O)]\| \le C|B| e^{v|u'| - 19 c s}$ independently of $|\operatorname{supp} E_i|$. Hence on $|\tau| \le T_0 = 9cs/v$ the integrand is at most $C s^3 e^{-10 c s}$, while for $|\tau| > T_0$ it is at most $2|W_\gamma(\tau)|$, whose tail is at most $C e^{-c'' s^{1/2}}$. The entropy statement follows from Alicki--Fannes--Winter continuity~\cite[Lemma~2]{AFW16} (for $\log\dim\mathcal{H}_{A'}\le 4s^2\log q$).
+\end{proof}
+
+\subsection{Proof of Lemma~\ref{lem:isoperimetry}}\label{subsec:proof-isoperimetry}
+
+\begin{proof}[Proof of Lemma~\ref{lem:isoperimetry}]
+We call a row or column \emph{partial} if it meets $A$ without being contained in $A$; every partial row or column contains an edge of $\partial_\Lambda A$. Because different
+partial rows contain different boundary edges, we have at most $b$ partial rows and at most $b$ partial columns. If no row or column lies entirely in
+$A$, then $A$ meets at most $b$ rows and $b$ columns, so $|A|\le b^2$. Otherwise suppose, say, that a full row lies in $A$, so every column
+meets $A$; since $|A|\le L^2/2$, at least $L/2$ columns are not contained in $A$ and are therefore partial, which gives $b\ge L/2$ and
+$|A|\le L^2/2\le2b^2$.
+
+For the second claim, every row or column that meets $A$ contributes at most two edges to $\mathbb{Z}^2\setminus\Lambda$. We have at most $b$
+partial rows, and if a full row exists then there are at most $L\le2b$ full rows, so $A$ meets at most $3b$ rows and likewise at most $3b$
+columns, which yields at most $12b$ such edges.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{AAG22}
+A.~Anshu, I.~Arad, and D.~Gosset,
+\emph{An area law for 2D frustration-free spin systems},
+Proc.\ 54th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2022), 12--18 (2022),
+arXiv:2103.02492.
+
+\bibitem{AFJ26}
+I.~Arad, R.~Firanko, and R.~Jain,
+\emph{Area laws and tensor networks for maximally mixed ground states},
+Commun.\ Math.\ Phys.\ \textbf{407} (2026), 54,
+arXiv:2310.19028.
+
+\bibitem{BMNS12}
+S.~Bachmann, S.~Michalakis, B.~Nachtergaele, and R.~Sims,
+\emph{Automorphic equivalence within gapped phases of quantum lattice systems},
+Commun.\ Math.\ Phys.\ \textbf{309} (2012), 835--871,
+arXiv:1102.0842.
+
+\bibitem{BHM10}
+S.~Bravyi, M.~B.~Hastings, and S.~Michalakis,
+\emph{Topological quantum order: stability under local perturbations},
+J.\ Math.\ Phys.\ \textbf{51} (2010), 093512,
+arXiv:1001.0344.
+
+\bibitem{BPT10}
+S.~Bravyi, D.~Poulin, and B.~Terhal,
+\emph{Tradeoffs for reliable quantum information storage in 2D systems},
+Phys.\ Rev.\ Lett.\ \textbf{104} (2010), 050503,
+arXiv:0909.5200.
+
+\bibitem{ECP10}
+J.~Eisert, M.~Cramer, and M.~B.~Plenio,
+\emph{Colloquium: Area laws for the entanglement entropy},
+Rev.\ Mod.\ Phys.\ \textbf{82} (2010), 277--306,
+arXiv:0808.3773.
+
+\bibitem{FHKK17}
+S.~T.~Flammia, J.~Haah, M.~J.~Kastoryano, and I.~H.~Kim,
+\emph{Limits on the storage of quantum information in a volume of space},
+Quantum \textbf{1} (2017), 4,
+arXiv:1610.06169.
+
+\bibitem{Haa21}
+J.~Haah,
+\emph{A degeneracy bound for homogeneous topological order},
+SciPost Phys.\ \textbf{10} (2021), 011,
+arXiv:2009.13551.
+
+\bibitem{Has07}
+M.~B.~Hastings,
+\emph{An area law for one-dimensional quantum systems},
+J.\ Stat.\ Mech.\ (2007), P08024,
+arXiv:0705.2024.
+
+\bibitem{Nie02}
+M.~A.~Nielsen,
+\emph{A simple formula for the average gate fidelity of a quantum dynamical operation},
+Phys.\ Lett.\ A \textbf{303} (2002), 249--252,
+arXiv:quant-ph/0205035.
+
+\bibitem{AL26}
+OpenAI,
+\emph{A two-dimensional area law from a global spectral gap},
+Preprint, September~24, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/A-two-dimensional-area-law-from-a-global-spectral-gap-September-24-2026}
+
+\bibitem{PE26}
+OpenAI,
+\emph{Polynomial PEPS approximation of gapped square-grid ground states},
+Preprint, September~24, 2026,
+\url{https://github.com/openai/math/tree/main/preprints/Polynomial-PEPS-approximation-of-gapped-square-grid-ground-states-September-24-2026}
+
+\bibitem{Uhl76}
+A.~Uhlmann,
+\emph{The ``transition probability'' in the state space of a $^*$-algebra},
+Rep.\ Math.\ Phys.\ \textbf{9} (1976), 273--279.
+
+\bibitem{AFW16}
+A.~Winter,
+\emph{Tight uniform continuity bounds for quantum entropies: conditional entropy, relative entropy distance and energy constraints},
+Commun.\ Math.\ Phys.\ \textbf{347} (2016), 291--313,
+arXiv:1507.07775.
+
+\end{thebibliography}
+
+\end{document}

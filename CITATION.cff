@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this manuscript or its Lean 4 formalization, please use the metadata below."
-title: "Gapped 2D Systems Cannot Hide Growing Memory from Macroscopic Squares, and Bounded Degeneracy Forces an Area Law"
+title: "2D Energy Gaps Cap Hidden Quantum Memory and Extend the Entanglement Area Law"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: "2026-12-20"
+version: "v3"
+date-released: "2026-12-22"
 doi: "10.5281/zenodo.25342341"
 repository-code: "https://github.com/david44hello/paper_2d-gapped-quantum-storage-area-law"
